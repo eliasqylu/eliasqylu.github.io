@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2e">
+<title>陆启源 · Qiyuan Lu</title>
+<meta name="description" content="陆启源的交互设计原型、研究笔记与旅行地图。Qiyuan Lu, an industrial design graduate student at Jiangnan University exploring human-computer interaction.">
+<link rel="stylesheet" href="home.css">
+<link rel="icon" href="assets/mark.svg">
+<script defer src="content.js"></script>
+<script defer src="home.js"></script>
+<script defer src="landscape.js"></script>
+</head>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+ <symbol id="down" viewBox="0 0 16 16"><path d="m2.5 5.5 5.5 5 5.5-5"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zM2 5l10 8 10-8"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></symbol>
+ <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></symbol>
+</svg>
+<main>
+  <section id="about" class="cover night">
+    <header class="mast">
+      <a class="logo" href="#top" aria-label="陆启源 · Qiyuan Lu"><svg viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#e35727"/></svg></a>
+      <nav id="nav">
+        <a href="#work"><span class="cn">项目</span><span class="en">Work</span></a>
+        <a href="#notes"><span class="cn">笔记</span><span class="en">Notes</span></a>
+        <a href="#tools"><span class="cn">工具</span><span class="en">Tools</span></a>
+        <a href="travel-map/travel.html"><span class="cn">旅行</span><span class="en">Travel</span><svg class="arrow"><use href="#arrow"/></svg></a>
+      </nav>
+      <button id="language"><span class="cn">EN</span><span class="en">中文</span></button>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单 / Menu"><i></i><i></i></button>
+    </header>
+    <div class="intro">
+      <h1><span lang="zh-CN">陆启源</span> <em>Qiyuan Lu</em></h1>
+      <p class="cn">我在江南大学学习工业设计与人机交互。<br>我喜欢学习新知识、接受挑战，享受从想象到实现的过程。<br>希望通过设计与技术，创造前所未有的交互体验。</p>
+      <p class="en">I study industrial design and human–computer interaction at Jiangnan University. I love learning new things, taking on challenges and bringing ideas to life. I want to use design and technology to create entirely new ways to interact.</p>
+      <div class="contacts">
+        <button data-cv aria-haspopup="dialog"><svg><use href="#file"/></svg><span class="cn">简历</span><span class="en">CV</span></button>
+        <button id="copy" aria-describedby="email-tip"><svg><use href="#mail"/></svg><span class="cn">邮箱</span><span class="en">Email</span></button>
+        <a href="https://github.com/eliasqylu" rel="noopener" target="_blank"><svg><use href="#git"/></svg>GitHub<svg class="arrow"><use href="#arrow"/></svg></a>
+        <div id="email-tip"><span>luqiyuanqiyuan@gmail.com</span> <small role="status"></small></div>
+      </div>
+    </div>
+    <div class="scene">
+      <button id="sun" type="button" aria-label="夜景 / Night mode" aria-pressed="true" title="切换到白天 / Switch to day"></button>
+      <div class="plane far"><img alt="" src="assets/ranges.webp"></div>
+      <div class="plane middle"><img alt="" src="assets/forest.webp"></div>
+      <div class="plane near">
+        <img alt="" src="assets/ridge.webp">
+        <a href="travel-map/travel.html" class="walker" aria-label="旅行地图 / Travel map"><span><span class="cn">旅行地图</span><span class="en">Travel map</span> ↗</span><svg viewBox="0 0 60 108" aria-hidden="true">
+          <path fill="#142128" d="M19 54l25-3-1 16-5 11 3 23 3 3-1 2H29l-1-3 6-3-6-24 2-9-7 15-4 19 1 5-15 1-1-3 8-4 3-23z"/>
+          <path fill="#0c191b" d="M27 65l-8 17-4 17-4 4 6-1 5-21 8-15zm8 10 4 24h-2z"/>
+          <path d="M25 10l-1 5-3 4 2 1 1 4 6 2 10-4-1-11z" fill="#55332a"/>
+          <path fill="#132227" d="M20 13l3-3Q26 0 37 6q5 2 4 12l-2 6-10-2-2-9z"/>
+          <path d="M26 21l10-3 11 5-4 7 3 30-29 1 4-28-2-6z" fill="#c53519"/>
+          <path d="M23 25l11 4-4 12-2 14 7 4-18 2 4-25-2-9z" fill="#ff581e"/>
+          <path d="M19 30l-5 17-8-1-1 6 12 3 7-13 3-11z" fill="#ef4519"/>
+          <path d="M6 47L2 46l-1 5 6 1zM4 44h2L2 107H1z" fill="#10191e"/>
+          <path d="M34 25q-7-3-10 13l-2 10 13 1" fill="none" stroke="#2c2824" stroke-width="2"/>
+          <path d="M34 26q6-4 15-1l3 5-2 4 3 8-2 11-12 3-6-3-2-17z" fill="#22282b"/>
+          <path d="M33 33l16-1 1-4-13-2zm5 5 10-1 1 11-10 2z" fill="#444744"/>
+          <path d="M35 30l4 20m9-23v21" fill="none" stroke="#1c2224" stroke-width="1.5"/>
+          <path fill="#fb5627" d="M21 22l11-3 13 2-7 5-12 1z"/>
+        </svg></a>
+      </div>
+      <svg class="flock" viewBox="0 0 214 97" aria-hidden="true">
+        <defs><path id="wing" d="M0 0Q7-1 11 5Q16-2 24-1 16 1 11 8 6 2 0 0Z"/></defs>
+        <use href="#wing" transform="translate(10 74) rotate(-7) scale(.58)"/>
+        <use href="#wing" transform="translate(46 48) rotate(12) scale(.84)"/>
+        <use href="#wing" transform="translate(72 68) rotate(-13) scale(.43)"/>
+        <use href="#wing" transform="translate(89 28) rotate(-10) scale(1.04)"/>
+        <use href="#wing" transform="translate(130 43) rotate(12) scale(.56)"/>
+        <use href="#wing" transform="translate(163 11) rotate(-6) scale(.68)"/>
+        <use href="#wing" transform="translate(194 31) rotate(8) scale(.35)"/>
+      </svg>
+    </div>
+    <div class="ground">
+      <a href="#work"><svg aria-hidden="true"><use href="#down"/></svg><span class="cn">向下探索</span><span class="en">Explore</span></a>
+      <button id="sound" type="button" aria-pressed="false" aria-label="溪流声">
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <!-- Black Canyon Trail, recorded by Jacob Job / National Park Service. -->
+    <audio id="ambience" src="assets/mountain-stream.m4a" preload="none" loop hidden></audio>
+  </section>
+  <div class="pages">
+    <section id="work">
+      <h2><span class="cn">精选项目</span><i>Selected work</i></h2>
+      <div id="projects"></div>
+    </section>
+    <section id="notes"><h2><span class="cn">思考笔记</span><i>Notes</i></h2><div id="writing"></div></section>
+    <section id="tools"><h2><span class="cn">开源工具</span><i>Tools</i></h2><div id="panel-tools" class="shelf-list">
+          <a class="shelf-row" href="https://github.com/eliasqylu/gamelex" target="_blank" rel="noopener">
+            <div class="shelf-row-main">
+              <span class="row-tag">Switch</span>
+              <div>
+                <h3>GameLex</h3>
+                <span class="row-sub en">On-device English lookup overlay for Switch (Atmosphère + Ultrahand), no host PC needed.</span>
+                <span class="row-sub cn">运行于 Switch 大气层 + Ultrahand 的英语游戏取词浮层，按位置分组识别、按需翻译。</span>
+              </div>
+            </div>
+            <span class="row-arrow">↗</span>
+          </a>
+          <a class="shelf-row" href="https://github.com/eliasqylu/alphakey" target="_blank" rel="noopener">
+            <div class="shelf-row-main">
+              <span class="row-tag">Desktop</span>
+              <div>
+                <h3>AlphaKey</h3>
+                <span class="row-sub en">10-slot numeric shortcut workbench with offline speech transcription, speaker ID, and OCR.</span>
+                <span class="row-sub cn">用 10 个数字快捷键槽位管理多任务，集成离线语音转写、发言人识别与本地图片 OCR。</span>
+              </div>
+            </div>
+            <span class="row-arrow">↗</span>
+          </a>
+        </div></section>
+    <footer><a href="travel-map/travel.html"><span class="cn">旅行地图</span><span class="en">Travel journal</span> ↗</a><span>© Qiyuan Lu</span><a href="#top"><span class="cn">回到山顶</span><span class="en">Back to top</span> ↑</a></footer>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dlg-head"><small id="kicker"></small><button class="dlg-close" aria-label="关闭 / Close">×</button></div>
+  <h2 id="detail-title"></h2>
+  <article id="story"></article>
+  <div id="source"></div>
+</dialog>
+<dialog aria-labelledby="cvTitle" id="cv">
+  <div class="dlg-head">
+    <img src="assets/avatar.jpg" loading="lazy" alt="Qiyuan Lu"><div>
+      <h2 id="cvTitle"><span class="en">Qiyuan Lu</span><span class="cn">陆启源 · Qiyuan Lu</span></h2>
+      <p class="cv-sub"><a href="mailto:luqiyuanqiyuan@gmail.com">luqiyuanqiyuan@gmail.com</a> · <a href="https://github.com/eliasqylu" target="_blank" rel="noopener">github.com/eliasqylu</a></p>
+    </div>
+    <button type="button" class="dlg-close" id="cvCloseTop" aria-label="关闭 / Close">×</button>
+  </div>
+  <div class="en">
+    <h3>Education</h3>
+    <p class="cv-item"><time>2026.09 – Present</time><strong>Jiangnan University</strong><span class="cv-note">M.Eng. in Industrial Design Engineering · Intelligent Interaction &amp; Experience Design</span></p>
+    <p class="cv-item"><time>2020.09 – 2024.06</time><strong>Sichuan Fine Arts Institute</strong><span class="cv-note">B.A. in Art and Technology (Game Art Design) · Chongqing Municipal Outstanding Thesis, School Thesis Award, Outstanding Graduate</span></p>
+
+    <h3>Experience</h3>
+    <p class="cv-item"><time>2026.04 – 2026.09</time><strong>NetEase (Shanghai)</strong> · Experience Design Intern, User Experience Platform<span class="cv-note">Built AI-assisted interaction documentation tools and project knowledge wikis to improve cross-team workflows; diagnosed usability bottlenecks in complex products via user-journey analysis, information architecture, and heuristic evaluation, delivering Figma prototypes with engineering.</span></p>
+    <p class="cv-item"><time>2025.07 – 2025.09</time><strong>Kingsoft Digital (Zhuhai)</strong> · Interaction Design Intern<span class="cv-note">Refined information architecture and core interaction flows from user feedback and behavioral analysis; delivered Figma prototypes and specs in cross-functional teams.</span></p>
+
+    <h3>Selected Awards</h3>
+    <p>National First Prize, 14th Lanqiao Cup · First Prize, Tencent Ads Game Creativity Competition · National Third Prize (×2) &amp; Provincial First Prize (×2), National College Digital Art &amp; Design / China Creative Challenges Contest.</p>
+
+    <h3>Skills &amp; Tools</h3>
+    <p><strong>Design &amp; Research:</strong> Figma, heuristic evaluation, user-journey &amp; information architecture analysis, qualitative user studies.<br><strong>AI Agents &amp; Prototyping:</strong> Proficient in using AI agent workflows for rapid prototyping, workflow automation, and lightweight development validation.</p>
+  </div>
+  <div class="cn">
+    <h3>教育经历</h3>
+    <p class="cv-item"><time>2026.09 – 至今</time><strong>江南大学</strong><span class="cv-note">工业设计工程（硕士在读）· 智能交互与体验设计方向</span></p>
+    <p class="cv-item"><time>2020.09 – 2024.06</time><strong>四川美术学院</strong><span class="cv-note">艺术与科技（游戏艺术设计方向，本科）· 重庆市优秀毕业设计、毕业设计学院奖、优秀毕业生</span></p>
+
+    <h3>实习经历</h3>
+    <p class="cv-item"><time>2026.04 – 2026.09</time><strong>上海网易网络有限公司</strong> · 用户体验中台 · 体验设计实习生<span class="cv-note">结合 AI 工具链开发交互文档辅助生成工具并搭建项目知识库，提升跨团队协作效率；通过用户路径分析、信息架构梳理与启发式评估定位复杂产品体验问题，输出 Figma 交互方案并协同研发落地。</span></p>
+    <p class="cv-item"><time>2025.07 – 2025.09</time><strong>珠海金山数字网络科技有限公司</strong> · 交互设计实习生<span class="cv-note">参与产品交互方案设计与体验优化；基于用户反馈与行为分析梳理信息架构与操作流程，使用 Figma 输出原型方案并推进跨团队落地。</span></p>
+
+    <h3>竞赛与获奖</h3>
+    <p>第 14 届蓝桥杯大赛全国一等奖 · 腾讯广告「游创杯」游戏创意大赛一等奖 · 全国高校数字艺术设计大赛 / 中国好创意大赛（国赛三等奖 2 项、省赛一等奖 2 项）。</p>
+
+    <h3>技能与工具</h3>
+    <p><strong>设计与研究：</strong>Figma、启发式评估、用户路径拆解与信息架构分析、质性用户研究。<br><strong>AI Agent 与原型：</strong>熟练使用各类 AI Agent 工具链开展快速原型构建、工作流搭建与轻量开发验证。</p>
+  </div>
+  <form method="dialog" class="dlg-foot">
+    <button type="button" onclick="window.print()"><span class="en">Print / Save PDF</span><span class="cn">打印或保存为 PDF</span></button>
+    <button><span class="en">Close</span><span class="cn">关闭</span> ×</button>
+  </form>
+</dialog>
+</body>
+</html>

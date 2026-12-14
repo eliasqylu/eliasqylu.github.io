@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行地图 · 陆启源</title>
+<meta name="description" content="A quiet travel map and journal by Qiyuan Lu.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/travel.css">
+</head>
+<body id="top">
+<header>
+  <a href="../index.html" aria-label="Qiyuan Lu" class="logo"><svg viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#e35727"/></svg></a>
+  <nav>
+    <a href="../index.html#cv"><span class="en">CV</span><span class="cn">简历</span></a>
+    <a href="../index.html#work"><span class="en">Work</span><span class="cn">项目</span></a>
+    <a href="../index.html#notes"><span class="en">Notes</span><span class="cn">笔记</span></a>
+    <a href="../index.html#tools"><span class="en">Tools</span><span class="cn">工具</span></a>
+    <a href="travel.html" class="active" aria-current="page"><span class="en">Travel</span><span class="cn">旅行</span></a>
+    <button id="language" class="lang-btn"><span class="en">CN</span><span class="cn">EN</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1><span class="en">Travel</span><span class="cn">旅行地图</span></h1>
+    <p class="en">Footprints, trails and notes from the road. Select a place to read its entries.</p>
+    <p class="cn">记下走过的路和沿途的小事。点选地图上的地区，翻阅当地的记录。</p>
+    <div id="stats" class="stats" aria-live="polite"></div>
+  </section>
+
+  <section id="atlas" class="atlas" aria-label="Travel map">
+    <div class="mapwrap">
+      <div id="map"></div>
+    </div>
+    <div class="mapbar">
+      <div class="legend">
+        <span><i class="swatch visited"></i><span class="en">Visited</span><span class="cn">去过</span></span>
+        <span><i class="swatch selected"></i><span class="en">Selected</span><span class="cn">已选</span></span>
+      </div>
+      <div id="countrybar" class="countrybar" hidden></div>
+    </div>
+  </section>
+
+  <section id="journal">
+    <div class="journalhead">
+      <div>
+        <h2><span id="list-title"></span> <span id="count" class="count"></span></h2>
+        <p id="mode-note" class="mode-note" hidden></p>
+      </div>
+      <button id="world" class="text-btn" hidden></button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <details id="options" class="manage">
+    <summary><span class="en">Manage records</span><span class="cn">管理记录</span></summary>
+    <div class="optioncontent">
+      <div class="filter-row">
+        <input id="journal-search" type="search" aria-label="Search travel notes">
+        <select id="status" aria-label="Entry status">
+          <option value="published">Published</option>
+          <option value="draft">Drafts</option>
+        </select>
+        <div class="mapsearch">
+          <input id="search" type="search" aria-label="Find a country or territory" autocomplete="off">
+          <div id="results" hidden></div>
+        </div>
+      </div>
+      <div class="optionlinks">
+        <button id="create" class="primary-link"></button>
+        <button id="demo"></button>
+        <button id="backup"></button>
+        <button id="restore"></button>
+        <button id="export-site"></button>
+      </div>
+      <p id="storage-hint" class="storage-hint"></p>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <span>© Qiyuan Lu · <span class="en">Map: Natural Earth</span><span class="cn">地图数据：Natural Earth</span></span>
+  <a href="../index.html"><span class="en">Back to home</span><span class="cn">返回主页</span> ←</a>
+</footer>
+
+<dialog id="editor">
+  <form id="form" novalidate>
+    <div class="dialoghead">
+      <h2 id="editor-title">Add trip</h2>
+      <button type="button" class="close" id="close-editor" aria-label="Close">×</button>
+    </div>
+    <div class="formbody">
+      <label><span class="en">Countries or territories</span><span class="cn">国家或地区</span> <span class="hint"><span class="en">Select one or more</span><span class="cn">可多选</span></span></label>
+      <input id="country-search" aria-label="Find a country or territory" autocomplete="off">
+      <div id="country-options" class="country-options"></div>
+      <div id="picked" class="picked"></div>
+
+      <div class="twocol">
+        <label><span class="en">Start date</span><span class="cn">开始日期</span><input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" id="start"></label>
+        <label><span class="en">End date</span><span class="cn">结束日期</span><input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" id="end"></label>
+      </div>
+
+      <fieldset>
+        <legend><span class="en">Record type</span><span class="cn">记录类型</span></legend>
+        <label class="radio"><input type="radio" name="kind" value="footprint" checked> <span class="en">Map only</span><span class="cn">仅标记地图</span></label>
+        <label class="radio"><input type="radio" name="kind" value="journal"> <span class="en">Map + travel note</span><span class="cn">地图 + 游记</span></label>
+      </fieldset>
+
+      <div id="writing" hidden>
+        <label><span class="en">Title</span><span class="cn">标题</span><input id="title" maxlength="100"></label>
+        <label><span class="en">Notes</span><span class="cn">正文</span><textarea id="body" rows="7"></textarea></label>
+        <div class="upload">
+          <button type="button" id="choose-photos"><span class="en">Add photos</span><span class="cn">添加照片</span></button>
+          <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden>
+          <small><span class="en">Optional · up to 12 photos</span><span class="cn">可选 · 最多 12 张</span></small>
+        </div>
+        <div id="photo-preview" class="photo-preview"></div>
+      </div>
+
+      <details class="publish-sections">
+        <summary><span class="en">Published sections</span><span class="cn">公开展示组件</span></summary>
+        <div class="widget-choices">
+          <label><input type="checkbox" id="show-route"><span class="en">Place map</span><span class="cn">地点连线</span></label>
+          <label><input type="checkbox" id="show-sleep"><span class="en">Overnight stays</span><span class="cn">住宿与睡眠</span></label>
+          <label><input type="checkbox" id="show-heartRate"><span class="en">Heart rate</span><span class="cn">心率</span></label>
+          <label><input type="checkbox" id="show-steps"><span class="en">Steps</span><span class="cn">步数</span></label>
+        </div>
+        <p class="module-note"><span class="en">Optional data comes from imported records. Missing data is never estimated.</span><span class="cn">可选组件仅在导入记录包含数据时可用，缺失数据不估算、不展示。</span></p>
+      </details>
+
+      <p id="form-error" role="alert"></p>
+    </div>
+    <div class="dialogfoot">
+      <span class="foot-note"><span class="en">Saved locally in this browser</span><span class="cn">仅保存于当前浏览器本地</span></span>
+      <button type="button" id="save-draft"><span class="en">Save draft</span><span class="cn">存为草稿</span></button>
+      <button type="submit" class="primary" id="publish"><span class="en">Publish</span><span class="cn">发布</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="reader"><div id="read-content"></div></dialog>
+
+<dialog id="confirm-dialog">
+  <h2><span class="en">Confirm</span><span class="cn">确认操作</span></h2>
+  <p id="confirm-text"></p>
+  <div class="dialogfoot">
+    <button id="confirm-no"><span class="en">Cancel</span><span class="cn">取消</span></button>
+    <button id="confirm-yes" class="primary"><span class="en">Continue</span><span class="cn">继续</span></button>
+  </div>
+</dialog>
+
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" hidden></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/countries-geojson.js"></script>
+<script src="data/demo-records.js"></script>
+<script src="assets/js/travel-layout.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
