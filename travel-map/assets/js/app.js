@@ -199,14 +199,21 @@ if (travelPanel) {
 L.control.zoom({ position: 'topright' }).addTo(map);
 map.attributionControl.addAttribution('Natural Earth');
 
+const atlasStyles = getComputedStyle(document.documentElement);
+const mapColors = {
+  border: atlasStyles.getPropertyValue('--map-border').trim(),
+  land: atlasStyles.getPropertyValue('--map-land').trim(),
+  visited: atlasStyles.getPropertyValue('--visited').trim(),
+  selected: atlasStyles.getPropertyValue('--link').trim()
+};
 let layers = {};
 function style(f) {
   const c = normalizeCode(f.properties.ADM0_A3);
   const visited = new Set(published().flatMap(r => normalizeCodes(r.codes)));
   return {
-    color: '#b7c5c2',
+    color: mapColors.border,
     weight: .7,
-    fillColor: selected === c ? '#b44121' : visited.has(c) ? '#537980' : '#f7f6ef',
+    fillColor: selected === c ? mapColors.selected : visited.has(c) ? mapColors.visited : mapColors.land,
     fillOpacity: 1
   };
 }
@@ -219,7 +226,7 @@ const world = L.geoJSON(geo, {
     (layers[c] ||= []).push(l);
     l.bindTooltip(() => esc(countryName(c)), { sticky: true });
     l.on('mouseover', () => {
-      (layers[c] || [l]).forEach(part => part.setStyle({ weight: 1.4, color: '#b44121' }));
+      (layers[c] || [l]).forEach(part => part.setStyle({ weight: 1.4, color: mapColors.selected }));
     });
     l.on('mouseout', () => {
       (layers[c] || [l]).forEach(part => world.resetStyle(part));
@@ -263,6 +270,7 @@ function widgetTags(r) {
 function applyStaticLabels() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   document.title = zh ? '旅行地图 · 陆启源' : 'Travel · Qiyuan Lu';
+  $('language')?.setAttribute('aria-label', t('切换到中文', 'Switch to English'));
 
   if ($('journal-search')) $('journal-search').placeholder = t('Search notes', '搜索游记正文或标题');
   if ($('search')) $('search').placeholder = t('Jump to country or territory', '定位国家或地区');

@@ -3,33 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2e">
 <title>旅行地图 · 陆启源</title>
 <meta name="description" content="A quiet travel map and journal by Qiyuan Lu.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/travel.css">
 </head>
 <body id="top">
-<header>
-  <a href="../index.html" aria-label="Qiyuan Lu" class="logo"><svg viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#e35727"/></svg></a>
-  <nav>
-    <a href="../index.html#cv"><span class="en">CV</span><span class="cn">简历</span></a>
+<header class="travel-hero">
+  <div class="travel-nav page-width">
+  <a href="../index.html" aria-label="陆启源 · Qiyuan Lu" class="logo"><svg aria-hidden="true" viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#e35727"/></svg></a>
+  <nav aria-label="网站导航 / Site navigation">
     <a href="../index.html#work"><span class="en">Work</span><span class="cn">项目</span></a>
     <a href="../index.html#notes"><span class="en">Notes</span><span class="cn">笔记</span></a>
     <a href="../index.html#tools"><span class="en">Tools</span><span class="cn">工具</span></a>
     <a href="travel.html" class="active" aria-current="page"><span class="en">Travel</span><span class="cn">旅行</span></a>
-    <button id="language" class="lang-btn"><span class="en">CN</span><span class="cn">EN</span></button>
+    <button type="button" id="language" class="lang-btn" aria-label="Switch to English"><span class="en">中文</span><span class="cn">EN</span></button>
   </nav>
+  </div>
+  <div class="intro page-width">
+    <h1><span class="en">Travel</span><span class="cn">旅行地图</span><i class="cn" aria-hidden="true">Travel</i></h1>
+    <p class="en">Places I’ve been and notes from the road.</p>
+    <p class="cn">走过的地方，和沿途记下的小事。</p>
+    <a class="atlas-link" href="#atlas"><span class="en">Explore the map</span><span class="cn">浏览地图</span></a>
+  </div>
 </header>
 
-<main>
-  <section class="intro">
-    <h1><span class="en">Travel</span><span class="cn">旅行地图</span></h1>
-    <p class="en">Footprints, trails and notes from the road. Select a place to read its entries.</p>
-    <p class="cn">记下走过的路和沿途的小事。点选地图上的地区，翻阅当地的记录。</p>
+<main class="page-width">
+  <section id="atlas" class="atlas" aria-label="旅行地图 / Travel map">
     <div id="stats" class="stats" aria-live="polite"></div>
-  </section>
-
-  <section id="atlas" class="atlas" aria-label="Travel map">
     <div class="mapwrap">
       <div id="map"></div>
     </div>
@@ -79,7 +81,7 @@
   </details>
 </main>
 
-<footer>
+<footer class="page-width">
   <span>© Qiyuan Lu · <span class="en">Map: Natural Earth</span><span class="cn">地图数据：Natural Earth</span></span>
   <a href="../index.html"><span class="en">Back to home</span><span class="cn">返回主页</span> ←</a>
 </footer>

@@ -11,11 +11,6 @@ const both=(zh,en)=>'<span class="cn">'+escapeLabel(zh)+'</span><span class="en"
 const arrow='<svg class="arrow"><use href="#arrow"/></svg>';
 const projects=$('projects');
 const stacked=matchMedia('(max-width: 760px)');
-const projectSubjects={
-  buddykit: ['物件伙伴','Object companions'],
-  ipa: ['音频放大镜','Audio magnifier'],
-  hap: ['自然语言与触觉','Language and touch']
-};
 
 function mountProject(key,item){
   const button=document.createElement('button');
@@ -26,8 +21,7 @@ function mountProject(key,item){
   const title=item.short?escapeLabel(item.short):both(item.title.zh,item.title.en);
   button.innerHTML=`
     <span class="project-art"><img alt="" loading="lazy" width="1200" height="800"></span>
-    <span class="project-title"><strong>${title}</strong><i aria-hidden="true"></i></span>
-    <span class="project-subject">${both(...projectSubjects[key])}</span>`;
+    <span class="project-title"><strong>${title}</strong><i aria-hidden="true"></i></span>`;
   button.querySelector('img').src='assets/'+key+'.webp';
 
   const panel=document.createElement('div');
@@ -68,6 +62,7 @@ function mountProject(key,item){
 }
 
 for(const [key,item] of Object.entries(DETAILS)){
+  if(item.draft)continue;
   if(item.summary){
     mountProject(key,item);
     continue;
@@ -206,7 +201,7 @@ function renderStory(container,item,locale,source){
 }
 function detail(key){
   const item=DETAILS[key];
-  if(!item||item.summary)return;
+  if(!item||item.summary||item.draft)return;
   $('detail-title').textContent=item.title[lang];
   $('kicker').textContent=item.kicker[lang];
   $('story').replaceChildren();

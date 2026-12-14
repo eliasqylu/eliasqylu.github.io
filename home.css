@@ -36,7 +36,7 @@ html[lang=en] h1 span{font-size:.33em}
 .contacts{position:relative;gap:clamp(26px,2.55vw,56px);font-size:clamp(14px,1.03vw,19px);font-weight:500}
 .contacts a,.contacts button,.ground>*{gap:.52em;min-height:44px}
 .contacts .arrow{margin:-.5em 0 0 -.42em}
-.contacts a:hover,.contacts button:hover,.mast a:hover,.mast button:hover,.pages a:hover,.shelf-row:hover,dialog button:hover{color:var(--red)}
+.contacts a:hover,.contacts button:hover,.mast a:hover,.mast button:hover,.pages a:hover,button.shelf-row:hover,dialog button:hover{color:var(--red)}
 #email-tip{position:absolute;top:100%;font-size:13px;visibility:hidden;opacity:0;transition:opacity .25s;user-select:text}
 #email-tip small{margin-left:.6em}
 #copy:hover~#email-tip,#copy:focus-visible~#email-tip,#email-tip.show,#email-tip:hover{visibility:visible;opacity:1}
@@ -144,7 +144,6 @@ html[lang=en] .pages h2 i{margin-left:0;font-size:1em;color:inherit;font-style:n
   letter-spacing:-.038em;
   overflow-wrap:anywhere;
 }
-.project-subject{font-size:14px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
 .project-title i{display:grid;place-items:center;flex:none;width:24px;height:24px}
 .project-title i::before,.project-title i::after{
   content:"";
@@ -301,6 +300,7 @@ dialog p{margin:1.3em 0;color:#314345;line-height:1.95}
  .ground>*{gap:8px}
  .pages{width:87%}
  .shelf-row{display:grid;grid-template-columns:1fr 28px;gap:6px 10px}
+ article.shelf-row{grid-template-columns:1fr}
  .row-tag{grid-column:1/-1}
  footer{margin-top:60px;font-size:12px}
  #cv img{width:55px;height:76px}
