@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10182f">
+<meta name="theme-color" content="#ffffff">
 <title>Vetroform · 陆启源</title>
-<meta name="description" content="Vetroform 是一款 Mac 图标编辑器。拆开 Nightfall 的图层，看看一张平面图如何变成 iPhone 和 iPad 的液态玻璃图标。">
+<meta name="description" content="Vetroform 帮助没有设计经验的开发者，把喜欢的图片做成精致的苹果应用图标。试着调整图层、比较六种系统外观，下载可用于 Xcode 的示例。">
 <meta property="og:title" content="Vetroform · Qiyuan Lu">
-<meta property="og:description" content="从一张平面图到可编辑的液态玻璃图标。A Liquid Glass icon editor for Mac.">
-<meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/select.webp">
+<meta property="og:description" content="把你喜欢的图片，做成精致的 App 图标。From an image you love to an Xcode-ready app icon.">
+<meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/default.webp">
 <link rel="canonical" href="https://eliasqylu.github.io/vetroform/">
 <link rel="icon" href="art/app.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>
   try {
     const initial=new URLSearchParams(location.search).get('lang') || localStorage.getItem('homepage-lang');
     if(initial==='en') document.documentElement.lang='en';
   } catch {}
 </script>
-<script defer src="page.js"></script>
+<script defer src="page.js?v=2"></script>
 </head>
 <body>
-<main>
-  <section class="hero" aria-labelledby="title">
-    <header>
+<header class="wrap">
       <a class="return" href="../index.html#tools">
-        <svg viewBox="0 0 62 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#ff8052"/></svg>
+        <svg viewBox="0 0 62 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#e35727"/></svg>
         <span class="cn">小工具</span><span class="en">Tools</span>
       </a>
       <div class="actions">
@@ -37,77 +35,128 @@
         <input id="address" readonly hidden aria-label="作品链接 / Project URL">
       </div>
     </header>
-    <div class="opening wrap">
-      <div class="intro">
-        <div class="identity">
-          <img src="art/app.png" alt="" width="64" height="64">
-          <span>macOS <i></i> <span class="cn">3.0 内测版</span><span class="en">3.0 Private beta</span></span>
-        </div>
-        <h1 id="title">Vetro<em>form</em></h1>
-        <p class="cn">把平面图拆成可编辑的图层，<br>为 iPhone 和 iPad 制作液态玻璃图标。</p>
-        <p class="en">Turn a flat image into editable layers and build a Liquid Glass icon for iPhone and iPad.</p>
-      </div>
-      <figure class="demo">
-        <div id="stage" role="img" aria-label="Nightfall 图标的底图、太阳、两颗星和两道波浪">
-          <div class="stack">
-            <div class="sheet base"><img src="art/sky.webp" alt=""></div>
-            <div class="sheet waves"><img src="art/part-2.webp" alt=""><img src="art/part-3.webp" alt=""></div>
-            <div class="sheet sparks"><img src="art/part-4.webp" alt=""><img src="art/part-5.webp" alt=""></div>
-            <div class="sheet light"><img src="art/part-1.webp" alt=""></div>
-          </div>
-          <img class="native" src="art/nightfall-default.webp" alt="">
-        </div>
-        <figcaption class="adjust" hidden>
-          <button data-depth="0"><span class="cn">合拢</span><span class="en">Join</span></button>
-          <input type="range" min="0" max="100" value="72" id="depth" aria-label="图层间距">
-          <button data-depth="100"><span class="cn">分层</span><span class="en">Separate</span></button>
-        </figcaption>
-      </figure>
-    </div>
-    <img class="ranges" src="../assets/ranges.webp" alt="">
-  </section>
-  <section class="editor wrap" aria-labelledby="editing">
-    <div class="steps">
-      <h2 id="editing"><span class="cn">从一张 PNG 开始</span><span class="en">Start with a PNG</span></h2>
-      <p class="cn">导入的 Nightfall 是一张平面图。想把两颗星挪近太阳，怎么让波浪留在原处？</p>
-      <p class="en">Nightfall starts as a flat image. How do you move the two stars closer to the sun without shifting the waves?</p>
-      <div class="choices" role="group" aria-labelledby="editing">
-        <button data-view="select" aria-pressed="true"><span class="cn">自动分层</span><span class="en">Layers</span></button>
-        <button data-view="edit" aria-pressed="false"><span class="cn">局部调整</span><span class="en">Edits</span></button>
-        <button data-view="screen" aria-pressed="false"><span class="cn">主屏预览</span><span class="en">Home Screen</span></button>
-      </div>
-      <div class="captions" aria-live="polite">
-        <p data-for="select"><span class="cn">Vetroform 识别出太阳、两颗星和两道波浪。框选两颗星，就能把它们编成一组。</span><span class="en">Vetroform picked out the sun, two stars and two waves. Drag a box around the stars to group them.</span></p>
-        <p data-for="edit" hidden><span class="cn">把两颗星一起挪近太阳，再单独选中太阳的上半部分，向上移一点，留出一道缝隙。</span><span class="en">Move the stars closer to the sun, then separate the top half of the sun by hand to leave a narrow gap. Both waves stay put.</span></p>
-        <p data-for="screen" hidden><span class="cn">把图标放回模拟主屏幕，看看缩小后星星是否还清晰。确认后可导出 Xcode 使用的 .icon 文件。</span><span class="en">Check that the stars are still visible on a simulated Home Screen, then export a layered .icon file for Xcode.</span></p>
+<main>
+  <section class="opening wrap" aria-label="Vetroform">
+    <div class="intro">
+      <div class="identity"><img src="art/app.png" alt="" width="52" height="52">Vetroform</div>
+      <h1 id="title" class="cn">把喜欢的图，<br>做成精致的 <em>App 图标。</em></h1>
+      <h1 class="en">An image you love.<br><em>An icon to ship.</em></h1>
+      <p class="cn">没有设计经验，也能做出符合 Apple 设计语言的图标。用 Vetroform 在 Mac 上拆分图层、调整玻璃质感，直接导出 Xcode 资源。</p>
+      <p class="en">Make a polished iPhone or iPad icon without a design background. Separate layers, fine-tune Liquid Glass and export to Xcode, all on your Mac.</p>
+      <div class="cta">
+        <a class="primary" href="#process"><span class="cn">体验制作过程</span><span class="en">Try the demo</span></a>
+        <a class="text-link" href="#export"><span class="cn">获取图标示例</span><span class="en">Get the sample</span></a>
       </div>
     </div>
-    <figure class="window">
-      <div class="bar" aria-hidden="true"><i></i>Vetroform</div>
-      <img data-frame="select" src="art/select.webp" width="1090" height="714" alt="编辑器中同时选中两颗星，右侧显示五个前景部件" loading="lazy">
-      <img data-frame="edit" src="art/edit.webp" width="1090" height="714" alt="太阳被分成两部分，星星已移动" loading="lazy" hidden>
-      <img data-frame="screen" src="art/screen.webp" width="1090" height="714" alt="编辑后的图标在模拟 iPhone 主屏幕上" loading="lazy" hidden>
+    <figure class="hero-demo">
+      <div id="stage" role="img" aria-label="海上日落图标，太阳与四道波浪分层展示">
+        <div class="stack">
+          <div class="sheet sky"><div class="sun"></div></div>
+          <div class="sheet water"><img alt="" class="ocean far" width="1024" height="1024" src="art/far.svg"></div>
+          <div class="sheet surf"><img alt="" class="ocean mid" width="1024" height="1024" src="art/mid.svg"></div>
+          <div class="sheet foam"><img alt="" class="ocean near" width="1024" height="1024" src="art/near.svg"></div>
+        </div>
+        <img class="flat" src="art/Horizon.svg" width="1024" height="1024" alt="">
+        <img class="native" src="art/default.webp" width="1024" height="1024" alt="">
+      </div>
+      <figcaption class="segments" role="group" aria-label="展示方式 / Views">
+        <button data-state="0" aria-pressed="false"><span class="cn">原图</span><span class="en">Original</span></button>
+        <button data-state="1" aria-pressed="true"><span class="cn">分层</span><span class="en">Layers</span></button>
+        <button data-state="2" aria-pressed="false"><span class="cn">成品</span><span class="en">Final</span></button>
+      </figcaption>
     </figure>
   </section>
-  <section class="gallery wrap" aria-labelledby="styles">
-    <div class="gallery-head">
-      <h2 id="styles"><span class="cn">同一枚图标，六种外观</span><span class="en">One icon, six appearances</span></h2>
-      <div class="choices" role="group" aria-label="示例图标 / Example icon">
-        <button data-sample="current" aria-pressed="true">Current</button>
-        <button data-sample="orbit" aria-pressed="false">Orbit</button>
-        <button data-sample="nightfall" aria-pressed="false">Nightfall</button>
+  <section class="story wrap">
+    <h2 class="cn">选中这张图时，<br>你已经做了最重要的决定。</h2>
+    <h2 class="en">The most important choice<br>was already yours.</h2>
+    <div>
+      <p class="cn">AI 能帮你独立开发一个 App，也能画出几十张图。只有你知道，为什么偏偏喜欢这一张。</p>
+      <p class="cn">也许是因为太阳刚好落在两道浪之间。Vetroform 帮你调整构图、颜色和光影，让这片日落缩到主屏幕上，依然一眼就能认出来。</p>
+      <p class="en">AI can help you build an app and generate dozens of images. Only you know why you picked this one.</p>
+      <p class="en">Maybe it’s the moment the sun slips behind a wave. Vetroform helps you keep that moment recognizable, even on a busy Home Screen.</p>
+    </div>
+  </section>
+  <section class="workbench wrap" id="process" aria-labelledby="process-title">
+    <h2 id="process-title"><span class="cn">从日落插画到应用图标</span><span class="en">From sunset to app icon</span></h2>
+    <div class="process-layout">
+      <div class="steps" role="group" aria-labelledby="process-title">
+        <div class="step"><button data-step="place" aria-controls="place" aria-pressed="true">
+          <span class="long"><span class="cn">决定太阳露出多少</span><span class="en">Place the sun</span></span><span class="short"><span class="cn">构图与遮挡</span><span class="en">Layers</span></span></button>
+          <span class="cn">去底、修边，再补全被海浪遮住的轮廓。上下拖动太阳，试试保留多少天空，最像你心里的日落。</span>
+          <span class="en">Clean up the edges and restore the outline behind the waves. Drag the sun up or down to find the right amount of open sky.</span>
+        </div>
+        <div class="step"><button data-step="finish" aria-controls="finish" aria-pressed="false">
+          <span class="long"><span class="cn">让波浪透光，保留日落的橙色</span><span class="en">Let light through the waves</span></span><span class="short"><span class="cn">玻璃材质</span><span class="en">Material</span></span></button>
+          <span class="cn">太阳用更实的暖色，海浪用更通透的玻璃。拖动分界线，看看光线如何勾出两道浪交叠的地方。</span>
+          <span class="en">Keep the sun warm and nearly opaque. Give the waves more translucency so you can see where one crosses another.</span>
+        </div>
+        <div class="step"><button data-step="screen" aria-controls="screen" aria-pressed="false">
+          <span class="long"><span class="cn">缩到主屏幕大小再看一眼</span><span class="en">Check it at Home Screen size</span></span><span class="short"><span class="cn">系统外观</span><span class="en">Appearance</span></span></button>
+          <span class="cn">换成透明或染色外观，太阳和浪尖还分得开吗？在 Vetroform 里，还能换张墙纸，放到模拟的 iPhone 和 iPad 主屏幕上检查。</span>
+          <span class="en">Do the sun and waves still stand apart in clear or tinted mode? In Vetroform, you can also preview the icon on simulated iPhone and iPad Home Screens with different wallpapers.</span>
+        </div>
+      </div>
+      <div class="viewer">
+        <div class="panel" id="place">
+          <div class="piece trial" id="trial">
+            <div class="sun"></div>
+            <img alt="" class="ocean far" width="1024" height="1024" src="art/far.svg"><img alt="" class="ocean mid" width="1024" height="1024" src="art/mid.svg"><img alt="" class="ocean near" width="1024" height="1024" src="art/near.svg">
+            <span class="handle" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M10 11l5-5 5 5m-10 8 5 5 5-5"/></svg></span>
+          </div>
+          <label class="experiment">
+            <span><span class="cn">落下</span><span class="en">Set</span></span>
+            <input id="level" type="range" min="0" max="100" value="56" aria-label="太阳高度 / Sun height">
+            <span><span class="cn">升起</span><span class="en">Rise</span></span>
+          </label>
+        </div>
+        <div class="panel" id="finish" hidden>
+          <div class="piece compare">
+            <img src="art/default.webp" width="1024" height="1024" alt="">
+            <img class="before" src="art/Horizon.svg" width="1024" height="1024" alt="">
+            <div class="divider"></div>
+            <input id="wipe" type="range" min="0" max="100" value="46" aria-label="拖动对比原图与玻璃效果 / Compare the artwork and the glass finish">
+          </div>
+          <div class="compare-label"><span class="cn">原图</span><span class="en">Original</span><i></i><span class="cn">玻璃材质</span><span class="en">Liquid Glass</span></div>
+        </div>
+        <div class="panel" id="screen" hidden data-mode="default">
+          <div class="sizes">
+            <figure><img alt="" src="art/default.webp" width="120" height="120"><figcaption>120 pt</figcaption></figure>
+            <figure><img alt="" src="art/default.webp" width="60" height="60"><figcaption>60 pt</figcaption></figure>
+            <figure><img alt="" src="art/default.webp" width="40" height="40"><figcaption>40 pt</figcaption></figure>
+            <figure><img alt="" src="art/default.webp" width="29" height="29"><figcaption>29 pt</figcaption></figure>
+          </div>
+          <div class="appearance">
+            <span aria-live="polite" id="mode-label">默认</span>
+            <div class="modes" role="group" aria-label="系统外观 / Appearance">
+              <button data-mode="default" aria-pressed="true"><img src="art/default.webp" alt="默认 / Default"></button>
+              <button data-mode="dark" aria-pressed="false"><img src="art/dark.webp" alt="深色 / Dark"></button>
+              <button data-mode="clearlight" aria-pressed="false"><img src="art/clearlight.webp" alt="透明浅色 / Clear Light"></button>
+              <button data-mode="cleardark" aria-pressed="false"><img src="art/cleardark.webp" alt="透明深色 / Clear Dark"></button>
+              <button data-mode="tintedlight" aria-pressed="false"><img src="art/tintedlight.webp" alt="染色浅色 / Tinted Light"></button>
+              <button data-mode="tinteddark" aria-pressed="false"><img src="art/tinteddark.webp" alt="染色深色 / Tinted Dark"></button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="previews">
-      <figure><img src="art/current-default.webp" alt="Current" loading="lazy"><figcaption><span class="cn">默认</span><span class="en">Default</span></figcaption></figure>
-      <figure><img src="art/current-dark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">深色</span><span class="en">Dark</span></figcaption></figure>
-      <figure><img src="art/current-clearlight.webp" alt="Current" loading="lazy"><figcaption><span class="cn">透明浅色</span><span class="en">Clear Light</span></figcaption></figure>
-      <figure><img src="art/current-cleardark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">透明深色</span><span class="en">Clear Dark</span></figcaption></figure>
-      <figure><img src="art/current-tintedlight.webp" alt="Current" loading="lazy"><figcaption><span class="cn">染色浅色</span><span class="en">Tinted Light</span></figcaption></figure>
-      <figure><img src="art/current-tinteddark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">染色深色</span><span class="en">Tinted Dark</span></figcaption></figure>
+    <p class="note cn">本页用原创插画 Horizon 演示。自动处理保留了原图，重叠的波浪由手工分层。六种外观为 Vetroform 导出预览。</p>
+    <p class="note en">Horizon is a worked example. The automatic pass preserved the flat image. The overlapping waves were separated by hand. All six native previews were exported with Vetroform.</p>
+  </section>
+  <section id="export" class="wrap">
+    <div class="handoff">
+      <img src="art/default.webp" width="1024" height="1024" loading="lazy" alt="Horizon">
+      <div class="package">
+        <h2 class="cn">最后，交给 Xcode。</h2><h2 class="en">Ready for Xcode.</h2>
+        <p class="cn">解压后，把整个 <b>AppIcon.icon</b> 拖进 Xcode 工程。太阳与波浪仍是独立图层，可以在 Icon Composer 里继续调整。</p>
+        <p class="en">Unzip the sample and drag <b>AppIcon.icon</b> into your Xcode project. The sun and waves stay editable in Icon Composer.</p>
+        <div class="cta">
+          <a class="primary" download="Horizon.zip" href="art/Horizon.zip"><span class="cn">下载图标示例</span><span class="en">Download sample</span></a>
+          <span class="proof"><span class="cn">已通过 iPhone 和 iPad 编译检查</span><span class="en">Compiled for iPhone and iPad</span></span>
+        </div>
+      </div>
     </div>
-    <p class="note cn">以上为 Vetroform 导出的系统预览。应用仍在内测，复杂图形分层后可能需要手动修补。</p>
-    <p class="note en">These are native previews exported from Vetroform. The app is in private testing. Complex images may need manual cleanup after separation.</p>
+    <p class="note cn">Vetroform 3.0 是一款 Mac 应用，目前仍在内测。下载包仅包含上面的示例图标。</p>
+    <p class="note en">Vetroform 3.0 for Mac is in private testing. The download contains only the sample icon.</p>
   </section>
 </main>
 <footer class="wrap"><a class="return" href="../index.html#tools"><span class="cn">返回小工具</span><span class="en">Back to tools</span></a><span>© Qiyuan Lu</span></footer>

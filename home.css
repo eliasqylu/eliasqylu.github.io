@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{
- --paper:#f7f6ef;--ink:#152628;--red:#d44520;--muted:#596861;--rule:#15262838;
+ --paper:#fff;--ink:#152628;--red:#d44520;--muted:#596861;--rule:#15262838;
  --serif:"Baskerville","Times New Roman","Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
  --sans:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
  font:16px/1.7 var(--sans);color:var(--ink);background:var(--paper);scroll-behavior:smooth
