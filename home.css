@@ -230,6 +230,27 @@ html[lang=en] .pages h2 i{margin-left:0;font-size:1em;color:inherit;font-style:n
 .row-tag{flex:0 0 19%}
 .row-sub{font-size:14px;color:var(--muted)}
 .shelf-row .arrow,.row-arrow{flex:none;margin-left:auto;margin-right:1%;font-size:20px}
+/* The editor sits in front of two of its sample icons. */
+.tool-art{
+  --size:clamp(46px,4vw,60px);
+  display:grid;
+  place-items:center;
+  width:calc(var(--size)*2.65);
+  flex:none;
+  margin-left:auto;
+}
+.tool-art img{
+  grid-area:1/1;
+  width:var(--size);
+  filter:drop-shadow(0 3px 4px #0f17312a);
+  transition:transform .58s cubic-bezier(.2,.8,.15,1);
+}
+.tool-art img:first-child{transform:translateX(-42%) rotate(-11deg)}
+.tool-art img:nth-child(2){transform:translateX(42%) rotate(11deg)}
+.tool-art img:last-child{width:calc(var(--size)*1.36)}
+.tool-vetro:is(:hover,:focus-visible) img:first-child{transform:translateX(-92%) rotate(-16deg)}
+.tool-vetro:is(:hover,:focus-visible) img:nth-child(2){transform:translateX(92%) rotate(16deg)}
+.tool-vetro:is(:hover,:focus-visible) img:last-child{transform:translateY(-8%)}
 footer{margin-top:95px;padding:30px 0 55px;justify-content:space-between;font-size:14px}
 footer span{color:var(--muted)}
 
@@ -300,7 +321,10 @@ dialog p{margin:1.3em 0;color:#314345;line-height:1.95}
  .ground>*{gap:8px}
  .pages{width:87%}
  .shelf-row{display:grid;grid-template-columns:1fr 28px;gap:6px 10px}
- article.shelf-row{grid-template-columns:1fr}
+ .tool-vetro{grid-template-columns:1fr auto}
+ .tool-art{--size:clamp(32px,8.5vw,44px);width:calc(var(--size)*2.25)}
+ .tool-vetro:is(:hover,:focus-visible) img:first-child{transform:translateX(-65%) rotate(-12deg)}
+ .tool-vetro:is(:hover,:focus-visible) img:nth-child(2){transform:translateX(65%) rotate(12deg)}
  .row-tag{grid-column:1/-1}
  footer{margin-top:60px;font-size:12px}
  #cv img{width:55px;height:76px}

@@ -1,6 +1,9 @@
 const $ = id => document.getElementById(id);
 let lang='zh';
-try { if(localStorage.getItem('homepage-lang')==='en') lang='en'; } catch {}
+try {
+  const localLang=location.protocol==='file:'&&new URLSearchParams(location.search).get('lang');
+  if((localLang||localStorage.getItem('homepage-lang'))==='en')lang='en';
+} catch {}
 const tr=(zh,en)=>lang==='zh'?zh:en;
 function escapeLabel(value){
   const span=document.createElement('span');
@@ -132,6 +135,8 @@ stacked.addEventListener('change',closeProjects);
 function displayLanguage(){
   document.documentElement.lang=tr('zh-CN','en');
   document.title=tr('陆启源 · Qiyuan Lu','Qiyuan Lu · 陆启源');
+  const toolLink=document.querySelector('.tool-vetro');
+  toolLink.href=location.protocol==='file:'?'vetroform/index.html?lang='+lang:'vetroform/';
   $('language').setAttribute('aria-label',tr('Switch to English','切换到中文'));
   $('copy').setAttribute('aria-label',tr('复制邮箱','Copy email address'));
   $('sound').setAttribute('aria-label',tr('溪流声','Stream sounds'));

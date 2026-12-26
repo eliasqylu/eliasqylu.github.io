@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182f">
+<title>Vetroform · 陆启源</title>
+<meta name="description" content="Vetroform 是一款 Mac 图标编辑器。拆开 Nightfall 的图层，看看一张平面图如何变成 iPhone 和 iPad 的液态玻璃图标。">
+<meta property="og:title" content="Vetroform · Qiyuan Lu">
+<meta property="og:description" content="从一张平面图到可编辑的液态玻璃图标。A Liquid Glass icon editor for Mac.">
+<meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/select.webp">
+<link rel="canonical" href="https://eliasqylu.github.io/vetroform/">
+<link rel="icon" href="art/app.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  try {
+    const initial=new URLSearchParams(location.search).get('lang') || localStorage.getItem('homepage-lang');
+    if(initial==='en') document.documentElement.lang='en';
+  } catch {}
+</script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <header>
+      <a class="return" href="../index.html#tools">
+        <svg viewBox="0 0 62 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 9C19-2 0 16 5 27S36 18 30 7C24-2 6 11 5 19M16 22Q32 40 46 31M31 25C50 12 52-3 46 5S30 38 55 22"/><circle cx="58" cy="29" r="2.6" stroke="none" fill="#ff8052"/></svg>
+        <span class="cn">小工具</span><span class="en">Tools</span>
+      </a>
+      <div class="actions">
+        <button id="copy" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="m14.5 9.5-5 5M10.6 6.3l2.8-2.8a5 5 0 0 1 7.1 7.1l-2.8 2.8M6.3 10.6l-2.8 2.8a5 5 0 0 0 7.1 7.1l2.8-2.8"/></svg>
+          <span role="status">复制链接</span>
+        </button>
+        <button id="language" hidden><span class="cn" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
+        <input id="address" readonly hidden aria-label="作品链接 / Project URL">
+      </div>
+    </header>
+    <div class="opening wrap">
+      <div class="intro">
+        <div class="identity">
+          <img src="art/app.png" alt="" width="64" height="64">
+          <span>macOS <i></i> <span class="cn">3.0 内测版</span><span class="en">3.0 Private beta</span></span>
+        </div>
+        <h1 id="title">Vetro<em>form</em></h1>
+        <p class="cn">把平面图拆成可编辑的图层，<br>为 iPhone 和 iPad 制作液态玻璃图标。</p>
+        <p class="en">Turn a flat image into editable layers and build a Liquid Glass icon for iPhone and iPad.</p>
+      </div>
+      <figure class="demo">
+        <div id="stage" role="img" aria-label="Nightfall 图标的底图、太阳、两颗星和两道波浪">
+          <div class="stack">
+            <div class="sheet base"><img src="art/sky.webp" alt=""></div>
+            <div class="sheet waves"><img src="art/part-2.webp" alt=""><img src="art/part-3.webp" alt=""></div>
+            <div class="sheet sparks"><img src="art/part-4.webp" alt=""><img src="art/part-5.webp" alt=""></div>
+            <div class="sheet light"><img src="art/part-1.webp" alt=""></div>
+          </div>
+          <img class="native" src="art/nightfall-default.webp" alt="">
+        </div>
+        <figcaption class="adjust" hidden>
+          <button data-depth="0"><span class="cn">合拢</span><span class="en">Join</span></button>
+          <input type="range" min="0" max="100" value="72" id="depth" aria-label="图层间距">
+          <button data-depth="100"><span class="cn">分层</span><span class="en">Separate</span></button>
+        </figcaption>
+      </figure>
+    </div>
+    <img class="ranges" src="../assets/ranges.webp" alt="">
+  </section>
+  <section class="editor wrap" aria-labelledby="editing">
+    <div class="steps">
+      <h2 id="editing"><span class="cn">从一张 PNG 开始</span><span class="en">Start with a PNG</span></h2>
+      <p class="cn">导入的 Nightfall 是一张平面图。想把两颗星挪近太阳，怎么让波浪留在原处？</p>
+      <p class="en">Nightfall starts as a flat image. How do you move the two stars closer to the sun without shifting the waves?</p>
+      <div class="choices" role="group" aria-labelledby="editing">
+        <button data-view="select" aria-pressed="true"><span class="cn">自动分层</span><span class="en">Layers</span></button>
+        <button data-view="edit" aria-pressed="false"><span class="cn">局部调整</span><span class="en">Edits</span></button>
+        <button data-view="screen" aria-pressed="false"><span class="cn">主屏预览</span><span class="en">Home Screen</span></button>
+      </div>
+      <div class="captions" aria-live="polite">
+        <p data-for="select"><span class="cn">Vetroform 识别出太阳、两颗星和两道波浪。框选两颗星，就能把它们编成一组。</span><span class="en">Vetroform picked out the sun, two stars and two waves. Drag a box around the stars to group them.</span></p>
+        <p data-for="edit" hidden><span class="cn">把两颗星一起挪近太阳，再单独选中太阳的上半部分，向上移一点，留出一道缝隙。</span><span class="en">Move the stars closer to the sun, then separate the top half of the sun by hand to leave a narrow gap. Both waves stay put.</span></p>
+        <p data-for="screen" hidden><span class="cn">把图标放回模拟主屏幕，看看缩小后星星是否还清晰。确认后可导出 Xcode 使用的 .icon 文件。</span><span class="en">Check that the stars are still visible on a simulated Home Screen, then export a layered .icon file for Xcode.</span></p>
+      </div>
+    </div>
+    <figure class="window">
+      <div class="bar" aria-hidden="true"><i></i>Vetroform</div>
+      <img data-frame="select" src="art/select.webp" width="1090" height="714" alt="编辑器中同时选中两颗星，右侧显示五个前景部件" loading="lazy">
+      <img data-frame="edit" src="art/edit.webp" width="1090" height="714" alt="太阳被分成两部分，星星已移动" loading="lazy" hidden>
+      <img data-frame="screen" src="art/screen.webp" width="1090" height="714" alt="编辑后的图标在模拟 iPhone 主屏幕上" loading="lazy" hidden>
+    </figure>
+  </section>
+  <section class="gallery wrap" aria-labelledby="styles">
+    <div class="gallery-head">
+      <h2 id="styles"><span class="cn">同一枚图标，六种外观</span><span class="en">One icon, six appearances</span></h2>
+      <div class="choices" role="group" aria-label="示例图标 / Example icon">
+        <button data-sample="current" aria-pressed="true">Current</button>
+        <button data-sample="orbit" aria-pressed="false">Orbit</button>
+        <button data-sample="nightfall" aria-pressed="false">Nightfall</button>
+      </div>
+    </div>
+    <div class="previews">
+      <figure><img src="art/current-default.webp" alt="Current" loading="lazy"><figcaption><span class="cn">默认</span><span class="en">Default</span></figcaption></figure>
+      <figure><img src="art/current-dark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">深色</span><span class="en">Dark</span></figcaption></figure>
+      <figure><img src="art/current-clearlight.webp" alt="Current" loading="lazy"><figcaption><span class="cn">透明浅色</span><span class="en">Clear Light</span></figcaption></figure>
+      <figure><img src="art/current-cleardark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">透明深色</span><span class="en">Clear Dark</span></figcaption></figure>
+      <figure><img src="art/current-tintedlight.webp" alt="Current" loading="lazy"><figcaption><span class="cn">染色浅色</span><span class="en">Tinted Light</span></figcaption></figure>
+      <figure><img src="art/current-tinteddark.webp" alt="Current" loading="lazy"><figcaption><span class="cn">染色深色</span><span class="en">Tinted Dark</span></figcaption></figure>
+    </div>
+    <p class="note cn">以上为 Vetroform 导出的系统预览。应用仍在内测，复杂图形分层后可能需要手动修补。</p>
+    <p class="note en">These are native previews exported from Vetroform. The app is in private testing. Complex images may need manual cleanup after separation.</p>
+  </section>
+</main>
+<footer class="wrap"><a class="return" href="../index.html#tools"><span class="cn">返回小工具</span><span class="en">Back to tools</span></a><span>© Qiyuan Lu</span></footer>
+</body>
+</html>

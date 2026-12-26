@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#101c2e">
 <title>陆启源 · Qiyuan Lu</title>
 <meta name="description" content="陆启源的交互设计原型、研究笔记与旅行地图。Qiyuan Lu, an industrial design graduate student at Jiangnan University exploring human-computer interaction.">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=vetroform">
 <link rel="icon" href="assets/mark.svg">
 <script defer src="content.js"></script>
-<script defer src="home.js"></script>
+<script defer src="home.js?v=vetroform"></script>
 <script defer src="landscape.js"></script>
 </head>
 <body id="top">
@@ -94,16 +94,21 @@
     </section>
     <section id="notes"><h2><span class="cn">思考笔记</span><i>Notes</i></h2><div id="writing"></div></section>
     <section id="tools"><h2><span class="cn">小工具</span><i>Tools</i></h2><div id="panel-tools" class="shelf-list">
-          <article class="shelf-row">
+          <a class="shelf-row tool-vetro" href="vetroform/index.html">
             <div class="shelf-row-main">
               <span class="row-tag">macOS</span>
               <div>
-                <h3>Liquid Glass Icon Adapter</h3>
-                <span class="row-sub cn">本地原型，自动为已有图标去底并整理简单图形的图层，预览六种原生外观，导出 Xcode 分层图标。</span>
-                <span class="row-sub en">A local prototype that removes icon backgrounds, layers simple logos, previews six native appearances, and exports a layered Xcode icon.</span>
+                <h3>Vetroform</h3>
+                <span class="row-sub cn">把平面图拆成可编辑的图层，为 iPhone 和 iPad 制作液态玻璃图标。</span>
+                <span class="row-sub en">Turn a flat image into a layered Liquid Glass icon for iPhone and iPad.</span>
               </div>
             </div>
-          </article>
+            <span class="tool-art" aria-hidden="true">
+              <img src="vetroform/art/orbit-default.webp" loading="lazy" alt="">
+              <img src="vetroform/art/nightfall-default.webp" loading="lazy" alt="">
+              <img src="vetroform/art/app.png" loading="lazy" alt="">
+            </span>
+          </a>
           <a class="shelf-row" href="https://github.com/eliasqylu/gamelex" target="_blank" rel="noopener">
             <div class="shelf-row-main">
               <span class="row-tag">Switch</span>
