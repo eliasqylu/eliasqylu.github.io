@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Vetroform · 陆启源</title>
-<meta name="description" content="Vetroform 帮助没有设计经验的开发者，把喜欢的图片做成精致的苹果应用图标。对比五组真实底稿与成品，看看一层高光如何改变一只眼睛。">
+<meta name="description" content="Vetroform 帮助没有设计经验的开发者，把喜欢的图片做成精致的苹果应用图标。从字母的明暗反转到鸟喙下的一段弧线，试试六组图标的设计细节。">
 <meta property="og:title" content="Vetroform · Qiyuan Lu">
 <meta property="og:description" content="把你喜欢的图片，做成精致的 App 图标。From an image you love to an Xcode-ready app icon.">
 <meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/far-sun.webp">
 <link rel="canonical" href="https://eliasqylu.github.io/vetroform/">
 <link rel="icon" href="art/mark.png">
-<link rel="stylesheet" href="style.css?v=studio76">
+<link rel="stylesheet" href="style.css?v=craft7609">
 <script>
   try {
     const initial=new URLSearchParams(location.search).get('lang') || localStorage.getItem('homepage-lang');
     if(initial==='en') document.documentElement.lang='en';
   } catch {}
 </script>
-<script defer src="page.js?v=studio76"></script>
+<script defer src="page.js?v=craft7609"></script>
 </head>
 <body>
 <header class="wrap">
@@ -42,10 +42,10 @@
       <h1>Vetroform</h1>
       <p class="lead cn">把喜欢的图片，做成精致的应用图标。</p>
       <p class="lead en">An image you love. An icon of your own.</p>
-      <p class="cn">没有设计经验，也能自己完成图标设计。Vetroform 帮你拆分图层、修整轮廓、调整光影，直接导出 Xcode 资源。</p>
-      <p class="en">Pick an image. Vetroform helps you separate layers, refine edges and shape the light, all the way to an Xcode-ready icon. No design background needed.</p>
+      <p class="cn">从一张手绘或 AI 生成的图片开始。Vetroform 帮你拆分图层、调整材质、适配系统外观，导出能直接放进 Xcode 的图标。</p>
+      <p class="en">Start with a sketch or an AI-generated image. Vetroform helps you separate layers, refine materials and adapt the icon for different appearances, ready for Xcode.</p>
       <div class="actions">
-        <a class="primary" href="#compare"><span class="cn">对比原图与成品</span><span class="en">See the difference</span></a>
+        <a class="primary" href="#compare"><span class="cn">看设计过程</span><span class="en">Explore the process</span></a>
         <a class="link" href="#studio"><span class="cn">查看界面</span><span class="en">Explore the app</span></a>
       </div>
     </div>
@@ -64,77 +64,136 @@
     </button>
   </section>
 
-  <section id="compare" class="wrap" data-theme="light" aria-label="图标对比 / Icon comparison">
-    <div class="gallery">
-      <div class="catalog">
-        <h2 class="cn">留住你喜欢的那一笔。</h2>
-        <h2 class="en">Keep what caught your eye.</h2>
-        <div class="samples" role="group" aria-label="内置示例 / Built-in examples">
-          <button data-sample="D03" aria-pressed="true"><img src="art/D03.webp" alt="溜号 / Waddle" width="84" height="84"></button>
-          <button data-sample="F08" aria-pressed="false"><img src="art/F08.webp" alt="等鱼 / Fishing" width="84" height="84"></button>
-          <button data-sample="F06" aria-pressed="false"><img src="art/F06.webp" alt="寻味 / Sniff" width="84" height="84"></button>
-          <button data-sample="F01" aria-pressed="false"><img src="art/F01.webp" alt="偷看 / Peek" width="84" height="84"></button>
-          <button data-sample="C12" aria-pressed="false"><img src="art/C12.webp" alt="日出 / Sunrise" width="84" height="84"></button>
 
-        </div>
-        <div class="story" aria-live="polite">
-          <h3 id="sample-name">溜号</h3>
-          <p id="sample-text">给小鸭加一圈白边。脚蹼和橘子叶都连在同一张贴纸上，还能看清它迈出的那一步。</p>
-        </div>
-        <div class="switcher" role="group" aria-label="成品外观 / Icon appearance">
-          <button data-theme="light" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg><span class="cn">默认</span><span class="en">Default</span></button>
-          <button data-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg><span class="cn">深色</span><span class="en">Dark</span></button>
-        </div>
+  <section id="compare" class="wrap" aria-label="图标灵感 / Icon Ideas">
+    <div class="samples" role="group" aria-label="选择内置示例 / Choose a built-in example">
+      <button data-sample="H02" aria-pressed="true"><img src="art/H02.webp?v=7609" alt="滑行 / Glide" width="84" height="84"></button>
+      <button data-sample="F08" aria-pressed="false"><img src="art/F08.webp?v=7609" alt="等鱼 / Fishing" width="84" height="84"></button>
+      <button data-sample="G02" aria-pressed="false"><img src="art/G02.webp?v=7609" alt="花时 / Bloom" width="84" height="84"></button>
+      <button data-sample="H01" aria-pressed="false"><img src="art/H01.webp?v=7609" alt="墨点 / Ink Drop" width="84" height="84"></button>
+      <button data-sample="D03" aria-pressed="false"><img src="art/D03.webp?v=7609" alt="溜号 / Waddle" width="84" height="84"></button>
+      <button data-sample="F01" aria-pressed="false"><img src="art/F01.webp?v=7609" alt="偷看 / Peek" width="84" height="84"></button>
+
+    </div>
+    <div class="frame">
+      <div class="triptych" id="lineup">
+        <figure><img src="art/H02-draft.webp?v=7609" alt=""><figcaption><span class="cn">底稿</span><span class="en">Original</span></figcaption></figure>
+        <figure><img src="art/H02.webp?v=7609" alt=""><figcaption><span class="cn">默认</span><span class="en">Default</span></figcaption></figure>
+        <figure><img src="art/H02-dark.webp?v=7609" alt=""><figcaption><span class="cn">深色</span><span class="en">Dark</span></figcaption></figure>
       </div>
-      <div class="demo">
+      <div class="demo" id="zoom" hidden>
         <div class="wipe" style="--x:39%">
-          <img id="after" src="art/D03.webp" alt="">
-          <img id="before" src="art/D03-draft.webp" alt="">
+          <img id="after" src="art/H02.webp?v=7609" alt="">
+          <img id="before" src="art/H02-draft.webp?v=7609" alt="">
           <div class="seam"><span><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
           <input type="range" min="0" max="100" value="39" id="wipe" aria-label="原图占比 / Original image percentage">
         </div>
         <div class="limits"><button data-pos="100"><span class="cn">原图</span><span class="en">Original</span></button><button data-pos="0"><span class="cn">成品</span><span class="en">Final</span></button></div>
+
       </div>
     </div>
-    <p class="note cn">拖动分界线，比较 五个内置示例的底稿与导出效果。</p>
-    <p class="note en">Drag the divider to compare the artwork and exported icons from five built-in examples.</p>
+    <div class="caption">
+      <div class="story" aria-live="polite">
+        <div id="sample-name">滑行</div>
+        <h2 id="sample-title">天黑了，黑色的 g 怎么办？</h2>
+        <p id="sample-text">荧光绿暗下来，黑色笔画就容易和背景融在一起。把字母翻成银白色，保留向左上扬的长尾。换了明暗，还是那个 g。</p>
+      </div>
+      <div class="view-actions">
+        <button id="zoom-toggle" aria-expanded="false" aria-controls="zoom">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg>
+          <span id="zoom-text">放大对比</span>
+        </button>
+        <div class="switcher" id="theme" role="group" aria-label="对比外观 / Appearance" hidden>
+          <button data-theme="light" aria-pressed="true"><span class="cn">默认</span><span class="en">Default</span></button>
+          <button data-theme="dark" aria-pressed="false"><span class="cn">深色</span><span class="en">Dark</span></button>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="detail wrap">
+  <section class="detail wrap" id="fishing">
     <div class="detail-copy">
-      <h2 class="cn">只给眼睛<br>添一点光。</h2>
-      <h2 class="en">A glint in<br>just the eye.</h2>
-      <p class="cn">在「等鱼」里，眼睛和鸟喙各有自己的图层。打开眼睛的内侧高光，黑色的椭圆多了一点弧度，橙色的喙和蓝色的水面依然平整。</p>
-      <p class="en">In Fishing, the eye and beak sit on separate layers. A sliver of light inside the eye gives it a curve while the orange beak and blue water stay flat.</p>
-      <button role="switch" aria-checked="true" aria-controls="eye" id="glint"><span class="cn">眼睛的内侧高光</span><span class="en">Inner highlight</span><i></i></button>
+      <div class="eyebrow"><img src="art/F08.webp?v=7609" width="36" height="36" alt=""><span class="cn">等鱼</span><span class="en">Fishing</span></div>
+      <h2 class="cn">鸟喙下面，<br>藏着一段弧线。</h2>
+      <h2 class="en">The hidden curve<br>under the beak.</h2>
+      <div class="chapters" role="group" aria-label="设计细节 / Design details">
+        <button data-scene="contour" aria-pressed="true"><span class="cn">补全轮廓</span><span class="en">Shape</span></button>
+        <button data-scene="glass" aria-pressed="false"><span class="cn">玻璃质感</span><span class="en">Glass</span></button>
+        <button data-scene="eye" aria-pressed="false"><span class="cn">眼睛高光</span><span class="en">Highlight</span></button>
+      </div>
+      <div class="explain" aria-live="polite">
+        <div data-copy="contour">
+          <p class="cn">不透明的鸟喙能挡住脸颊的断口，玻璃却会把它露出来。Vetroform 沿着脸颊补上一段弧线。移开鸟喙，就能看到补全后的轮廓。</p>
+          <p class="en">In the drawing, the face stops at the beak. A translucent beak would expose that cut. Move it aside to see how Vetroform completes the curve of the cheek.</p>
+        </div>
+        <div data-copy="glass" hidden>
+          <p class="cn">玻璃越通透，白色脸颊和蓝色水面就越容易透过鸟喙显出来。这枚图标选了 30% 的玻璃和 8% 的阴影，给橙色留足分量。</p>
+          <p class="en">As the glass clears, the white cheek and blue water show through the beak. At 30% glass and 8% shadow, the orange still holds its own.</p>
+        </div>
+        <div data-copy="eye" hidden>
+          <p class="cn">只在眼睛内侧留一道细光。黑色椭圆有了弧度，鸟喙和水面保持原样。关掉它，看看这只鸟的神情有什么不同。</p>
+          <p class="en">A sliver of light just inside the eye gives the black oval a curve. Turn it off to see how the bird’s expression changes. The beak and water stay untouched.</p>
+        </div>
+      </div>
     </div>
-    <div id="eye" role="img" aria-label="等鱼的眼部细节 / A close-up of the eye">
-      <img loading="lazy" src="art/F08-off.webp" alt="">
-      <img loading="lazy" src="art/F08.webp" alt="">
+    <div class="workbench">
+      <div class="bird" id="contour">
+        <img class="finished" src="art/glass30.webp" loading="lazy" alt="等鱼的默认玻璃效果 / Fishing at 30% glass">
+        <div class="pieces" aria-label="白鸟和鱼的四个独立图层 / The four separated layers" role="img">
+          <img loading="lazy" src="art/layer3.webp" alt="">
+          <img loading="lazy" src="art/layer2.webp" alt="" class="beak">
+          <img loading="lazy" src="art/layer1.webp" alt="">
+          <img loading="lazy" src="art/layer0.webp" alt="">
+        </div>
+      </div>
+      <div class="bird" id="glass" hidden>
+        <img src="art/glass30.webp" alt="鸟喙材质 / Beak material" loading="lazy">
+      </div>
+      <div class="bird" id="eye" hidden>
+        <img loading="lazy" src="art/F08-off.webp?v=7609" alt="">
+        <img loading="lazy" src="art/F08.webp?v=7609" alt="眼睛的内侧高光 / The eye’s inner highlight">
+      </div>
+      <div class="settings">
+        <button id="lift" class="toggle" role="switch" aria-checked="false" aria-controls="contour"><span class="cn">移开鸟喙</span><span class="en">Move the beak</span><i></i></button>
+        <div id="amount" class="switcher" role="group" aria-label="玻璃强度 / Glass strength" hidden>
+          <button data-amount="0" aria-pressed="false">0%</button>
+          <button data-amount="30" aria-pressed="true">30%</button>
+          <button data-amount="65" aria-pressed="false">65%</button>
+          <button data-amount="100" aria-pressed="false">100%</button>
+
+        </div>
+        <button id="glint" class="toggle" role="switch" aria-checked="true" aria-controls="eye" hidden><span class="cn">眼睛的内侧高光</span><span class="en">Inner highlight</span><i></i></button>
+      </div>
     </div>
   </section>
 
   <section class="wrap" id="studio">
-    <h2 class="cn">一张底稿，四个部件。</h2>
-    <h2 class="en">One drawing, four parts.</h2>
-    <p class="cn">选中「等鱼」，点「试做这张」。白鸟的脸、眼睛、喙和水里的小鱼都能单独选中，分别调整材质。</p>
-    <p class="en">Open Fishing in Icon Ideas. The face, eye, beak and tiny fish each have their own layer and material controls.</p>
+    <h2 class="cn">从画布，到主屏幕。</h2>
+    <h2 class="en">From artwork to Home Screen.</h2>
+    <p class="cn">在 Mac、iPhone 或 iPad 上打开一张图。选中想改的部分，单独调节材质，再把图标放回日常使用的尺寸里检查。</p>
+    <p class="en">Start on Mac, iPhone or iPad. Pick a layer to adjust its material, then check the icon at the sizes people will actually see.</p>
     <div class="devices" role="group" aria-label="设备 / Device">
       <button aria-controls="mac" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>Mac</button>
       <button aria-controls="phone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M11 4h2"/></svg>iPhone</button>
       <button aria-controls="pad" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="1.5" width="16" height="21" rx="2.5"/><path d="M10 20h4"/></svg>iPad</button>
     </div>
     <div class="showcase">
-      <div id="mac" class="screens"><img loading="lazy" src="art/mac.webp" alt="Mac 上的图层和材质编辑 / The Mac editor"></div>
+      <div id="mac" class="screens"><img loading="lazy" src="art/mac-zh.webp" alt="Mac 上的图层和材质编辑 / The Mac editor"></div>
       <div id="phone" class="screens" hidden tabindex="0">
-        <img loading="lazy" src="art/iPhone-Bird76.webp" alt="图标灵感 / Icon Ideas">
-        <img loading="lazy" src="art/iPhone-BirdLayers76.webp" alt="图层列表 / Layers">
-        <img loading="lazy" src="art/iPhone-BirdEye76.webp" alt="眼睛的高光 / Eye highlight">
+        <img loading="lazy" src="art/iPhone-Bird76-7609.webp" alt="图标灵感 / Icon Ideas">
+        <img loading="lazy" src="art/iPhone-BirdLayers76-7609.webp" alt="图层列表 / Layers">
+        <img loading="lazy" src="art/iPhone-BirdEye76-7609.webp" alt="眼睛的高光 / Eye highlight">
       </div>
       <div id="pad" class="screens" hidden tabindex="0">
-        <img loading="lazy" src="art/iPad-BirdLayers76.webp" alt="图层列表 / Layers">
-        <img loading="lazy" src="art/iPad-BirdEye76.webp" alt="眼睛的高光 / Eye highlight">
+        <img loading="lazy" src="art/iPad-BirdLayers76-7609.webp" alt="图层列表 / Layers">
+        <img loading="lazy" src="art/iPad-BirdEye76-7609.webp" alt="眼睛的高光 / Eye highlight">
       </div>
+    </div>
+    <div id="mac-views" role="group" aria-label="Mac 预览 / Mac views">
+      <button data-view="mac" aria-pressed="true"><span class="cn">编辑</span><span class="en">Edit</span></button>
+      <button data-view="Result76" aria-pressed="false"><span class="cn">小尺寸</span><span class="en">Sizes</span></button>
+      <button data-view="Devices76" aria-pressed="false"><span class="cn">主屏幕</span><span class="en">Home Screen</span></button>
+      <button data-view="Store76" aria-pressed="false">App Store</button>
     </div>
     <p class="note cn">Vetroform 7.6 内测版 · Mac 实际界面，iPhone 和 iPad 为模拟器截图。</p>
     <p class="note en">Vetroform 7.6 private beta. Mac app and simulator screenshots for iPhone and iPad.</p>
@@ -144,8 +203,8 @@
     <div class="handoff">
       <h2 class="cn">缩到一格，<br>还能一眼认出吗？</h2>
       <h2 class="en">Still recognizable<br>at a glance?</h2>
-      <p class="cn">把图标放回主屏幕和 App Store 搜索结果里预览。换成深色、透明或染色，看看那只大鼻子还能不能先抓住你的目光。</p>
-      <p class="en">Preview icons on the Home Screen and in App Store search results. Try dark, clear and tinted appearances. Does that big nose still catch your eye?</p>
+      <p class="cn">「寻味」把鼻子留得很大。缩到搜索结果里，即使拿掉红色，只看鼻尖和耳朵之间的留白，也能认出这只小狗。</p>
+      <p class="en">In Sniff, the nose fills the frame. Even in search results, remove the red and the space between nose and ear still gives the dog away.</p>
       <div class="appearances">
         <figure><img src="art/system-default.webp" loading="lazy" alt="Default"><img src="art/system-dark.webp" loading="lazy" alt="Dark"><figcaption><span class="cn">常规</span><span class="en">Standard</span></figcaption></figure>
         <figure><img src="art/system-clearlight.webp" loading="lazy" alt="ClearLight"><img src="art/system-cleardark.webp" loading="lazy" alt="ClearDark"><figcaption><span class="cn">透明</span><span class="en">Clear</span></figcaption></figure>

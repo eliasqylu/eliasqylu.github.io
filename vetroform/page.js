@@ -88,30 +88,65 @@ if(touch.matches && !reduced.matches) setTimeout(()=>{
   setTimeout(()=>{preview=false;openMark()},2300);
 },3200);
 
+// The source illustration and two native exports are never recoloured in CSS.
 const examples={
-  D03:['#f0ebfb','给小鸭加一圈白边。脚蹼和橘子叶都连在同一张贴纸上，还能看清它迈出的那一步。','A white border turns the duck into a sticker. It follows the leaf and both feet, keeping that little waddle intact.'],
-  F08:['#e5ecff','那条小黄鱼只占画面的一角。保留鱼和鸟喙之间的距离，才有等待的感觉。','The tiny fish takes up just a corner of the frame. Leave some blue between the beak and the fish, and you can feel the wait.'],
-  F06:['#ffeae7','让鼻子贴着画面边缘，耳朵只露出一半。沿着鼻尖加一点光，就有了凑到镜头前的感觉。','The nose fills the frame and the ear slips out of view. A little light along the nose brings it right up to the lens.'],
-  F01:['#dff6f0','换成深色外观，背景从薄荷绿沉到墨绿。黑猫的轮廓还在，先看见的依然是那双眼睛。','Switch to dark mode. Mint deepens to forest green, preserving the black silhouette and those wide yellow eyes.'],
-  C12:['#f5f1e8','让两座山各自透出一点光。山脊交叠的地方多了一层颜色，太阳的轮廓也更清楚了。','The two slopes let light through. Their overlap creates a third shade, with the sun tucked behind them.']
+  H02:{
+    title:['天黑了，黑色的 g 怎么办？','A black g after dark?'],
+    copy:['荧光绿暗下来，黑色笔画就容易和背景融在一起。把字母翻成银白色，保留向左上扬的长尾。换了明暗，还是那个 g。','When lime deepens to forest green, black lettering starts to disappear. A silver letter brings back the contrast. The long, curved tail keeps it unmistakably the same g.']
+  },
+  F08:{
+    title:['一池蓝水，怎样衬出一条小鱼？','A whole pond for one tiny fish.'],
+    copy:['底稿只有一片纯蓝。让水面从右上方的白鸟向左下方渐渐变深，亮黄的小鱼就从深蓝里跳了出来。','The sketch starts with a flat field of blue. The water deepens from the white bird down towards the fish, giving that tiny flash of yellow room to stand out.']
+  },
+  G02:{
+    title:['一朵花，先看花瓣之间的缝。','A flower drawn by the gaps.'],
+    copy:['五片花瓣同样红，缩小时很容易连成一团。每一片都沿着自己的弧线接住光，转到深色背景上，花心依然留得住。','Five red petals can merge into a single spot at small sizes. Let light trace each curve and the centre stays open, even on a dark background.']
+  },
+  H01:{
+    title:['把 i 上的点，做成一滴墨。','A drop of ink above the i.'],
+    copy:['斜体的笔画宽、收尾细，边缘只留一线亮色。上面的橙点更饱满，和笔画之间隔着一小段酒红。','The italic stroke tapers to a fine tip. A brighter rim rounds out the orange dot, with just a sliver of burgundy keeping the two apart.']
+  },
+  D03:{
+    title:['给这一步，留一道白边。','A white border in mid-stride.'],
+    copy:['脚蹼、橘子叶、翘起的小尾巴，共用一圈贴纸白边。换到深色背景，小鸭迈开步子的轮廓还是很清楚。','One white border follows the feet, the leaf and the upturned tail. Against a darker background, you can still make out the duck’s little stride.']
+  },
+  F01:{
+    title:['让眼睛先被看见。','Eyes first.'],
+    copy:['黑猫藏在画面下沿。背景从薄荷绿变成墨绿时，耳尖仍和背景分得开，最亮的地方留给了那双眼睛。','The cat hides at the bottom of the frame. As mint turns to deep green, the ears still read against the background. The brightest colour belongs to the eyes.']
+  }
 };
-const compare=$('#compare'), wipe=$('#wipe');
+const wipe=$('#wipe'), zoom=$('#zoom'), lineup=$('#lineup'), zoomToggle=$('#zoom-toggle');
 let sample=$('.samples [aria-pressed=true]');
+const asset=(key,suffix='')=>'art/'+key+suffix+'.webp?v=7609';
+function animateIn(el){
+  if(!reduced.matches && el.animate) el.animate(
+    [{opacity:.4,transform:'translateY(6px) scale(.985)'},{opacity:1,transform:'none'}],
+    {duration:380,easing:'cubic-bezier(.16,1,.3,1)'});
+}
+function macView(){
+  const view=$('#mac-views [aria-pressed=true]');
+  const key=view.dataset.view;
+  const img=$('#mac img');
+  img.src='art/'+(key==='mac'?tr('mac-zh','mac-en'):key)+'.webp';
+  img.alt='Mac · '+view.innerText;
+}
 function describe(){
-  const en=document.documentElement.lang==='en';
-  const name=sample.querySelector('img').alt.split(' / ')[+en];
-  $('#sample-name').textContent=name;
-  $('#sample-text').textContent=examples[sample.dataset.sample][en?2:1];
+  const name=sample.querySelector('img').alt.split(' / ')[tr(0,1)];
+  const example=examples[sample.dataset.sample];
+  $('#sample-name').textContent=tr('图标灵感 · ','Icon Ideas · ')+name;
+  $('#sample-title').textContent=tr(...example.title);
+  $('#sample-text').textContent=tr(...example.copy);
+  $('#zoom-text').textContent=zoom.hidden?tr('放大对比','Zoom in'):tr('并排查看','Side by side');
   wipe.setAttribute('aria-label',name+tr('，原图占比',', original artwork percentage'));
   brand.setAttribute('aria-label',tr('展开远日的五个图层','Separate the layers of Far Sun'));
+  macView();
 }
 function redraw(){
   const key=sample.dataset.sample;
-  const theme=compare.dataset.theme;
-  $('.gallery').style.setProperty('--wash',examples[key][0]);
-  $('#before').src='art/'+key+'-draft.webp';
-  $('#after').src='art/'+key+(theme==='dark'?'-dark':'')+'.webp';
-  describe();
+  const urls=['-draft','','-dark'].map(s=>asset(key,s));
+  all('.triptych img').forEach((img,i)=>img.src=urls[i]);
+  $('#before').src=urls[0];
+  $('#after').src=urls[$('#theme [aria-pressed=true]').dataset.theme==='dark'?2:1];
 }
 function split(){
   $('.wipe').style.setProperty('--x',wipe.value+'%');
@@ -136,19 +171,48 @@ all('[data-pos]').forEach(b=>b.onclick=()=>{wipe.value=b.dataset.pos;split()});
 all('[data-sample]').forEach(b=>b.onclick=()=>{
   if(b===sample)return;
   sample=b;select(b);
-  redraw();
-  if(!reduced.matches) $('.wipe').animate(
-    [{transform:'scale(.964)',opacity:.66},{transform:'none',opacity:1}],
-    {duration:330,easing:'cubic-bezier(.16,1,.3,1)'});
+  redraw();describe();
+  if(zoom.hidden)all('.triptych img').forEach(animateIn);
+  else animateIn($('.wipe'));
 });
+zoomToggle.onclick=()=>{
+  zoom.hidden=!zoom.hidden;
+  lineup.hidden=!zoom.hidden;
+  $('#theme').hidden=zoom.hidden;
+  zoomToggle.setAttribute('aria-expanded',!zoom.hidden);
+  describe();
+  animateIn(zoom.hidden?lineup:zoom);
+};
 all('button[data-theme]').forEach(b=>b.onclick=()=>{
   select(b);
-  compare.dataset.theme=b.dataset.theme;
   if(+wipe.value>85){wipe.value=39;split()}
   redraw();
 });
-const glint=$('#glint');
-glint.onclick=()=>glint.setAttribute('aria-checked',glint.getAttribute('aria-checked')!=='true');
+const controls={contour:'lift',glass:'amount',eye:'glint'};
+all('[data-scene]').forEach(b=>b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  select(b);
+  const scene=b.dataset.scene;
+  for(const [key,control] of Object.entries(controls)){
+    $('#'+key).hidden=$('#'+control).hidden=$('[data-copy="'+key+'"]').hidden=key!==scene;
+  }
+  animateIn($('#'+scene));
+});
+$('#lift').onclick=()=>{
+  const separated=$('#contour').classList.toggle('separated');
+  $('#lift').setAttribute('aria-checked',separated);
+};
+$('#glint').onclick=()=>{
+  const off=$('#eye').classList.toggle('off');
+  $('#glint').setAttribute('aria-checked',!off);
+};
+all('[data-amount]').forEach(b=>b.onclick=()=>{
+  select(b);
+  $('#glass img').src='art/glass'+b.dataset.amount+'.webp';
+});
+all('[data-view]').forEach(b=>b.onclick=()=>{
+  select(b);macView();animateIn($('#mac img'));
+});
 language.hidden=copy.hidden=false;
 labels();
 split();
@@ -158,13 +222,13 @@ if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     if(!entries[0].isIntersecting)return;
     observer.disconnect();
-    for(const key of Object.keys(examples)){
-      for(const suffix of ['-draft','-dark']){
-        const img=new Image();
-        img.fetchPriority='low';
-        img.src='art/'+key+suffix+'.webp';
-      }
+    const urls=Object.keys(examples).flatMap(key=>[asset(key,'-draft'),asset(key,'-dark')]);
+    all('[data-amount]').forEach(b=>urls.push('art/glass'+b.dataset.amount+'.webp'));
+    for(const src of urls){
+      const img=new Image();
+      img.fetchPriority='low';
+      img.src=src;
     }
   },{rootMargin:'300px'});
-  observer.observe(compare);
+  observer.observe($('#compare'));
 }
