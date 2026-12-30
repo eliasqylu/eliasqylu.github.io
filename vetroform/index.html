@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Vetroform · 陆启源</title>
-<meta name="description" content="Vetroform 帮助没有设计经验的开发者，把喜欢的图片做成精致的苹果应用图标。试着调整图层、比较六种系统外观，下载可用于 Xcode 的示例。">
+<meta name="description" content="Vetroform 帮助没有设计经验的开发者，把喜欢的图片做成精致的苹果应用图标。看看 Mac、iPhone 和 iPad 上的编辑界面，试着调整图层，下载 Xcode 图标示例。">
 <meta property="og:title" content="Vetroform · Qiyuan Lu">
 <meta property="og:description" content="把你喜欢的图片，做成精致的 App 图标。From an image you love to an Xcode-ready app icon.">
-<meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/default.webp">
+<meta property="og:image" content="https://eliasqylu.github.io/vetroform/art/far-sun.webp">
 <link rel="canonical" href="https://eliasqylu.github.io/vetroform/">
-<link rel="icon" href="art/app.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="art/app.png?v=far-sun">
+<link rel="stylesheet" href="style.css?v=far-sun">
 <script>
   try {
     const initial=new URLSearchParams(location.search).get('lang') || localStorage.getItem('homepage-lang');
     if(initial==='en') document.documentElement.lang='en';
   } catch {}
 </script>
-<script defer src="page.js?v=2"></script>
+<script defer src="page.js?v=far-sun"></script>
 </head>
 <body>
 <header class="wrap">
@@ -38,46 +38,69 @@
 <main>
   <section class="opening wrap" aria-label="Vetroform">
     <div class="intro">
-      <div class="identity"><img src="art/app.png" alt="" width="52" height="52">Vetroform</div>
-      <h1 id="title" class="cn">把喜欢的图，<br>做成精致的 <em>App 图标。</em></h1>
+      <div class="identity">Vetroform</div>
+      <h1 id="title" class="cn">把喜欢的图片，<br>做成精致的 <em>App 图标。</em></h1>
       <h1 class="en">An image you love.<br><em>An icon to ship.</em></h1>
-      <p class="cn">没有设计经验，也能做出符合 Apple 设计语言的图标。用 Vetroform 在 Mac 上拆分图层、调整玻璃质感，直接导出 Xcode 资源。</p>
-      <p class="en">Make a polished iPhone or iPad icon without a design background. Separate layers, fine-tune Liquid Glass and export to Xcode, all on your Mac.</p>
+      <p class="cn">即使没有设计经验，也能自己做出符合 Apple 设计语言的图标。用 Vetroform 拆分图层、调整玻璃质感，最后导出到 Xcode。</p>
+      <p class="en">Create an app icon without a design background. Separate layers, fine-tune the glass finish and export straight to Xcode.</p>
       <div class="cta">
-        <a class="primary" href="#process"><span class="cn">体验制作过程</span><span class="en">Try the demo</span></a>
-        <a class="text-link" href="#export"><span class="cn">获取图标示例</span><span class="en">Get the sample</span></a>
+        <a class="primary" href="#studio"><span class="cn">查看界面</span><span class="en">Explore the editor</span></a>
+        <a class="text-link" href="#process"><span class="cn">动手试一试</span><span class="en">Try the demo</span></a>
       </div>
     </div>
     <figure class="hero-demo">
-      <div id="stage" role="img" aria-label="海上日落图标，太阳与四道波浪分层展示">
+      <div id="stage" role="img" aria-label="Vetroform 图标「远日」">
         <div class="stack">
-          <div class="sheet sky"><div class="sun"></div></div>
-          <div class="sheet water"><img alt="" class="ocean far" width="1024" height="1024" src="art/far.svg"></div>
-          <div class="sheet surf"><img alt="" class="ocean mid" width="1024" height="1024" src="art/mid.svg"></div>
-          <div class="sheet foam"><img alt="" class="ocean near" width="1024" height="1024" src="art/near.svg"></div>
+          <div class="sheet" style="--level:-0.64"><img alt="" width="720" height="720" src="art/plane4.webp"></div>
+          <div class="sheet" style="--level:-0.32"><img alt="" width="720" height="720" src="art/plane3.webp"></div>
+          <div class="sheet" style="--level:0.0"><img alt="" width="720" height="720" src="art/plane2.webp"></div>
+          <div class="sheet" style="--level:0.32"><img alt="" width="720" height="720" src="art/plane1.webp"></div>
+          <div class="sheet" style="--level:0.64"><img alt="" width="720" height="720" src="art/plane0.webp"></div>
         </div>
-        <img class="flat" src="art/Horizon.svg" width="1024" height="1024" alt="">
-        <img class="native" src="art/default.webp" width="1024" height="1024" alt="">
+        <img class="flat" src="art/flat.webp" width="800" height="800" alt="">
+        <img class="native" src="art/far-sun.webp" width="1024" height="1024" fetchpriority="high" alt="">
       </div>
       <figcaption class="segments" role="group" aria-label="展示方式 / Views">
         <button data-state="0" aria-pressed="false"><span class="cn">原图</span><span class="en">Original</span></button>
-        <button data-state="1" aria-pressed="true"><span class="cn">分层</span><span class="en">Layers</span></button>
-        <button data-state="2" aria-pressed="false"><span class="cn">成品</span><span class="en">Final</span></button>
+        <button data-state="1" aria-pressed="false"><span class="cn">分层</span><span class="en">Layers</span></button>
+        <button data-state="2" aria-pressed="true"><span class="cn">成品</span><span class="en">Final</span></button>
       </figcaption>
     </figure>
   </section>
-  <section class="story wrap">
-    <h2 class="cn">选中这张图时，<br>你已经做了最重要的决定。</h2>
-    <h2 class="en">The most important choice<br>was already yours.</h2>
-    <div>
-      <p class="cn">AI 能帮你独立开发一个 App，也能画出几十张图。只有你知道，为什么偏偏喜欢这一张。</p>
-      <p class="cn">也许是因为太阳刚好落在两道浪之间。Vetroform 帮你调整构图、颜色和光影，让这片日落缩到主屏幕上，依然一眼就能认出来。</p>
-      <p class="en">AI can help you build an app and generate dozens of images. Only you know why you picked this one.</p>
-      <p class="en">Maybe it’s the moment the sun slips behind a wave. Vetroform helps you keep that moment recognizable, even on a busy Home Screen.</p>
+  <section class="wrap" id="studio" aria-labelledby="studio-title">
+    <div class="story">
+      <h2 id="studio-title"><span class="cn">缩小以后，<br>还是那只小狗。</span><span class="en">Still unmistakably<br>that dog.</span></h2>
+      <div>
+        <p class="cn">喜欢这张图，可能就因为那只凑到镜头前的大鼻子。做成图标时，鼻子可以贴着边，眼睛里的那一点光却得留住。</p>
+        <p class="cn">在 Vetroform 里，眼睛、耳朵和鼻子都能单独调整。把它放回主屏幕，或是 App Store 的搜索结果里，看看第一眼还能不能认出它。</p>
+        <p class="en">Maybe you chose this drawing because of the nose pressed right up against the lens. The nose can run off the edge, but that tiny glint in the eye has to stay.</p>
+        <p class="en">Edit the eye, ear and nose independently. Then preview the icon on the Home Screen or in App Store search results to see if you still recognize it at a glance.</p>
+      </div>
     </div>
+    <div class="devices" role="group" aria-label="界面预览 / Interface previews">
+      <button aria-controls="mac" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>Mac</button>
+      <button aria-controls="phone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M11 4h2"/></svg>iPhone</button>
+      <button aria-controls="pad" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="1.5" width="16" height="21" rx="2.5"/><path d="M10 20h4"/></svg>iPad</button>
+    </div>
+    <div class="showcase">
+      <div id="mac" class="screens">
+        <img loading="lazy" src="art/mac-zh.webp" data-en="Mac layer and material editor" data-zh="Mac 图层和材质编辑器" alt="Mac 图层和材质编辑器">
+      </div>
+      <div id="phone" class="screens" hidden>
+        <img loading="lazy" src="art/phone-Ideas-zh.webp" data-en="Dog illustration in Icon Ideas" data-zh="图标灵感中的小狗底稿" alt="图标灵感中的小狗底稿">
+        <img loading="lazy" src="art/phone-Layers-zh.webp" data-en="Separate eye, ear and nose layers" data-zh="独立编辑眼睛、耳朵和鼻子" alt="独立编辑眼睛、耳朵和鼻子">
+        <img loading="lazy" src="art/phone-Detail-zh.webp" data-en="App Store product page preview" data-zh="模拟商店详情页" alt="模拟商店详情页">
+      </div>
+      <div id="pad" class="screens" hidden>
+        <img loading="lazy" src="art/pad-Editor-zh.webp" data-en="iPad material editor" data-zh="iPad 材质编辑器" alt="iPad 材质编辑器">
+        <img loading="lazy" src="art/pad-Detail-zh.webp" data-en="App Store product page preview" data-zh="模拟商店详情页" alt="模拟商店详情页">
+      </div>
+    </div>
+    <p class="note cn">内置示例「特写」。Mac 版正在内测，iPhone 和 iPad 界面来自模拟器。</p>
+    <p class="note en">Shown with a built-in example. The Mac app is in private testing. iPhone and iPad screens are from the simulator.</p>
   </section>
   <section class="workbench wrap" id="process" aria-labelledby="process-title">
-    <h2 id="process-title"><span class="cn">从日落插画到应用图标</span><span class="en">From sunset to app icon</span></h2>
+    <h2 id="process-title"><span class="cn">试做一枚日落图标</span><span class="en">Design a sunset icon</span></h2>
     <div class="process-layout">
       <div class="steps" role="group" aria-labelledby="process-title">
         <div class="step"><button data-step="place" aria-controls="place" aria-pressed="true">
@@ -139,24 +162,24 @@
         </div>
       </div>
     </div>
-    <p class="note cn">本页用原创插画 Horizon 演示。自动处理保留了原图，重叠的波浪由手工分层。六种外观为 Vetroform 导出预览。</p>
-    <p class="note en">Horizon is a worked example. The automatic pass preserved the flat image. The overlapping waves were separated by hand. All six native previews were exported with Vetroform.</p>
+    <p class="note cn">这段交互用另一张原创插画 Horizon 演示。波浪由手工分层，六种系统外观由 Vetroform 导出。</p>
+    <p class="note en">This demo uses Horizon, a separate illustration with hand-separated waves. All six previews were exported with Vetroform.</p>
   </section>
   <section id="export" class="wrap">
     <div class="handoff">
       <img src="art/default.webp" width="1024" height="1024" loading="lazy" alt="Horizon">
       <div class="package">
-        <h2 class="cn">最后，交给 Xcode。</h2><h2 class="en">Ready for Xcode.</h2>
+        <h2 class="cn">把它带进 Xcode。</h2><h2 class="en">Ready for Xcode.</h2>
         <p class="cn">解压后，把整个 <b>AppIcon.icon</b> 拖进 Xcode 工程。太阳与波浪仍是独立图层，可以在 Icon Composer 里继续调整。</p>
         <p class="en">Unzip the sample and drag <b>AppIcon.icon</b> into your Xcode project. The sun and waves stay editable in Icon Composer.</p>
         <div class="cta">
-          <a class="primary" download="Horizon.zip" href="art/Horizon.zip"><span class="cn">下载图标示例</span><span class="en">Download sample</span></a>
+          <a class="primary" download="Horizon.zip" href="art/Horizon.zip"><span class="cn">下载 Horizon 示例</span><span class="en">Download sample</span></a>
           <span class="proof"><span class="cn">已通过 iPhone 和 iPad 编译检查</span><span class="en">Compiled for iPhone and iPad</span></span>
         </div>
       </div>
     </div>
-    <p class="note cn">Vetroform 3.0 是一款 Mac 应用，目前仍在内测。下载包仅包含上面的示例图标。</p>
-    <p class="note en">Vetroform 3.0 for Mac is in private testing. The download contains only the sample icon.</p>
+    <p class="note cn">下载包仅包含 Horizon 示例图标，不含应用程序。</p>
+    <p class="note en">This download contains the Horizon sample icon only.</p>
   </section>
 </main>
 <footer class="wrap"><a class="return" href="../index.html#tools"><span class="cn">返回小工具</span><span class="en">Back to tools</span></a><span>© Qiyuan Lu</span></footer>

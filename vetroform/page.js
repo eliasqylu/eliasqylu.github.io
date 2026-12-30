@@ -16,7 +16,14 @@ function labels(){
   document.title = tr('Vetroform · 陆启源','Vetroform · Qiyuan Lu');
   language.setAttribute('aria-label',tr('Switch to English','切换到中文'));
   copy.querySelector('span').textContent = tr('复制链接','Copy link');
-  stage.setAttribute('aria-label',tr('日落图标的原图、分层示意和成品','Horizon, from flat artwork to layers and a finished icon'));
+  stage.setAttribute('aria-label',tr('Vetroform 图标「远日」的原图、五个图层和成品','Far Sun, the Vetroform icon. Original artwork, five layers and final result'));
+  all('.screens img').forEach(img=>{
+    const lang=tr('zh','en');
+    img.alt=img.dataset[lang];
+    const src=img.getAttribute('src');
+    const next=src.replace(/-(en|zh)\.webp$/,'-'+lang+'.webp');
+    if(src!==next)img.src=next;
+  });
   all('.return').forEach(a=>a.href = local ? '../index.html?lang='+tr('zh','en')+'#tools' : '../#tools');
   modeLabel();
 }
@@ -46,7 +53,7 @@ address.onkeydown=e=>{if(e.key==='Escape')copy.focus()};
 
 // The central view illustrates depth. The two end points are the flat artwork
 // and the native export. Both are also available to keyboard users.
-let selected=1, depth=0, original=0, frame;
+let selected=2, depth=0, original=0, frame;
 const clamp=(v,max=1)=>Math.max(0,Math.min(v,max));
 function draw(d,o){
   depth=d;
@@ -95,7 +102,19 @@ stage.onpointerup=e=>{
 stage.onpointercancel=()=>{grab=null;showView(selected)};
 stage.onlostpointercapture=()=>{if(grab){grab=null;showView(selected)}};
 draw(0,0);
-showView(1,1400);
+
+function showDevice(button,animate=true){
+  if(button.getAttribute('aria-pressed')==='true')return;
+  select(button);
+  const active=$('#'+button.getAttribute('aria-controls'));
+  all('.screens').forEach(group=>group.hidden=group!==active);
+  active.scrollLeft=0;
+  if(animate && !reduced.matches && active.animate)active.animate(
+    [{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],
+    {duration:390,easing:'cubic-bezier(.2,.75,.25,1)'});
+}
+all('.devices button').forEach(button=>button.onclick=()=>showDevice(button));
+if(matchMedia('(max-width:560px)').matches)showDevice($('[aria-controls="phone"]'),false);
 
 all('[data-step]').forEach(b=>b.onclick=()=>{
   if(b.getAttribute('aria-pressed')==='true')return;

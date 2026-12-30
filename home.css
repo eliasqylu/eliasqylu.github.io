@@ -230,27 +230,30 @@ html[lang=en] .pages h2 i{margin-left:0;font-size:1em;color:inherit;font-style:n
 .row-tag{flex:0 0 19%}
 .row-sub{font-size:14px;color:var(--muted)}
 .shelf-row .arrow,.row-arrow{flex:none;margin-left:auto;margin-right:1%;font-size:20px}
-/* The editor sits in front of two of its sample icons. */
+/* Built-in examples fan out around the Vetroform mark. */
 .tool-art{
-  --size:clamp(46px,4vw,60px);
-  display:grid;
-  place-items:center;
-  width:calc(var(--size)*2.65);
-  flex:none;
-  margin-left:auto;
+  --size:clamp(42px,3.9vw,59px);--spread:1;
+  display:grid;place-items:center;flex:none;margin-left:auto;
+  width:calc(var(--size)*4.5)
 }
 .tool-art img{
-  grid-area:1/1;
-  width:var(--size);
-  filter:drop-shadow(0 3px 4px #0f17312a);
-  transition:transform .58s cubic-bezier(.2,.8,.15,1);
+  grid-area:1/1;width:var(--size);
+  filter:drop-shadow(0 3px 4px #0f173120);
+  transform:translateX(calc(var(--offset)*var(--spread))) rotate(var(--tilt));
+  transition:transform .56s cubic-bezier(.2,.8,.15,1)
 }
-.tool-art img:first-child{transform:translateX(-42%) rotate(-11deg)}
-.tool-art img:nth-child(2){transform:translateX(42%) rotate(11deg)}
-.tool-art img:last-child{width:calc(var(--size)*1.36)}
-.tool-vetro:is(:hover,:focus-visible) img:first-child{transform:translateX(-92%) rotate(-16deg)}
-.tool-vetro:is(:hover,:focus-visible) img:nth-child(2){transform:translateX(92%) rotate(16deg)}
-.tool-vetro:is(:hover,:focus-visible) img:last-child{transform:translateY(-8%)}
+.tool-art img:nth-child(1){--offset:-114%;--tilt:-14deg}
+.tool-art img:nth-child(2){--offset:114%;--tilt:14deg}
+.tool-art img:nth-child(3){--offset:-61%;--tilt:-7deg}
+.tool-art img:nth-child(4){--offset:61%;--tilt:7deg}
+.tool-art img:last-child{width:calc(var(--size)*1.17);transform:none}
+.tool-vetro:is(:hover,:focus-visible) .tool-art{--spread:1.50}
+.tool-vetro:is(:hover,:focus-visible) img:last-child{transform:translateY(-10%) scale(1.04)}
+@media(max-width:1000px){
+  .tool-art img:nth-child(-n+2){display:none}
+  .tool-art{width:calc(var(--size)*3)}
+}
+
 footer{margin-top:95px;padding:30px 0 55px;justify-content:space-between;font-size:14px}
 footer span{color:var(--muted)}
 
@@ -323,8 +326,7 @@ dialog p{margin:1.3em 0;color:#314345;line-height:1.95}
  .shelf-row{display:grid;grid-template-columns:1fr 28px;gap:6px 10px}
  .tool-vetro{grid-template-columns:1fr auto}
  .tool-art{--size:clamp(32px,8.5vw,44px);width:calc(var(--size)*2.25)}
- .tool-vetro:is(:hover,:focus-visible) img:first-child{transform:translateX(-65%) rotate(-12deg)}
- .tool-vetro:is(:hover,:focus-visible) img:nth-child(2){transform:translateX(65%) rotate(12deg)}
+ .tool-vetro:is(:hover,:focus-visible) .tool-art{--spread:1.22}
  .row-tag{grid-column:1/-1}
  footer{margin-top:60px;font-size:12px}
  #cv img{width:55px;height:76px}
